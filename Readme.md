@@ -8,7 +8,7 @@
 **Robert Stańczy** · Instytut Matematyczny, University of Wrocław, Poland  
 **Dorota Bors** · Faculty of Mathematics and Computer Science, University of Lodz, Poland
 
-[Main result](#the-trapping-time) · [Numerical example](#numerical-example) · [Lean proof](#what-lean-verifies) · [Lean source on GitHub](https://github.com/stanczr-star/King/blob/main/RAR_Collapse_Taylor.lean)
+[Main result](#the-trapping-time) · [Numerical example](#numerical-example) · [Lean proof](#what-lean-verifies) · [Lean source on GitHub](https://github.com/stanczr-star/King/blob/main/RAR_Collapse_Taylor.lean) [ArXiv] (https://arxiv.org/abs/2612.20737)
 
 ## What happens to light?
 
