@@ -4,7 +4,7 @@
 
 *Trapping from rest for relativistic fermionic King data*
 *A comparison of Einstein–Vlasov and Einstein–Euler collapse*
-(https://arxiv.org/abs/2612.20737) · 13 December 2026
+*(https://arxiv.org/abs/2612.20737) · 13 December 2026*
 
 **Robert Stańczy** · Instytut Matematyczny, University of Wrocław, Poland  
 **Dorota Bors** · Faculty of Mathematics and Computer Science, University of Lodz, Poland
