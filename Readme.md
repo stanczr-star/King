@@ -1,3 +1,4 @@
+![KING — Einstein–Euler and Einstein–Vlasov](king-cover.png)
 # Gravitational collapse from rest in the RAR model
 
 **Which traps light first, a fluid or a cloud of collisionless particles?** For the highly compact initial configurations studied here, the fluid reaches the trapping threshold first. The two times agree to leading order. Reducing the initial gap to the compactness threshold by a factor of four roughly halves both times and cuts the delay by a factor of eight.
