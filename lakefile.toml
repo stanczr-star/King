@@ -1,0 +1,11 @@
+name = "rar_collapse"
+version = "1.0.0"
+defaultTargets = ["RAR_Collapse_Taylor"]
+
+[[lean_lib]]
+name = "RAR_Collapse_Taylor"
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "v4.24.0"
