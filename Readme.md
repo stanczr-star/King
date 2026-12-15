@@ -9,8 +9,7 @@ https://arxiv.org/abs/2612.20737 · 13 December 2026
 **Robert Stańczy** · Instytut Matematyczny, University of Wrocław, Poland  
 **Dorota Bors** · Faculty of Mathematics and Computer Science, University of Lodz, Poland
 
-[Main result](#the-trapping-time) · [Numerical example](#numerical-example) · [Lean proof](#what-lean-verifies) · [Lean source on GitHub](https://github.com/stanczr-star/King/blob/main/RAR_Collapse_Taylor.lean) · [ArXiv](https://arxiv.org/abs/2612.20737)
-
+[Main result](#the-trapping-time) · [Numerical example](#numerical-example) · [Lean proof](#what-lean-verifies) · [Lean source on GitHub](https://github.com/stanczr-star/King/blob/main/RAR_Collapse_Taylor.lean) · [ArXiv](https://arxiv.org/abs/2612.20737) · [Presentation (PDF)](RAR_collapse_talk.pdf)
 ## What happens to light?
 
 Imagine a round shell of lamps flashing simultaneously. One wavefront travels inward and the other outward. Usually the outward wavefront grows. At the threshold its area is momentarily stationary. On a **future trapped sphere**, even the outward wavefront starts to shrink.
