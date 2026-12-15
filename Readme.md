@@ -2,8 +2,8 @@
 
 **Which traps light first, a fluid or a cloud of collisionless particles?** For the highly compact initial configurations studied here, the fluid reaches the trapping threshold first. The two times agree to leading order. Reducing the initial gap to the compactness threshold by a factor of four roughly halves both times and cuts the delay by a factor of eight.
 
-*Trapping from rest for relativistic fermionic King data*
-*A comparison of Einstein–Vlasov and Einstein–Euler collapse*
+*Trapping from rest for relativistic fermionic King data*\
+*A comparison of Einstein–Vlasov and Einstein–Euler collapse*\
 (https://arxiv.org/abs/2612.20737) · 13 December 2026
 
 **Robert Stańczy** · Instytut Matematyczny, University of Wrocław, Poland  
