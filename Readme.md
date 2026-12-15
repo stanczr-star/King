@@ -8,7 +8,7 @@
 **Robert Stańczy** · Instytut Matematyczny, University of Wrocław, Poland  
 **Dorota Bors** · Faculty of Mathematics and Computer Science, University of Lodz, Poland
 
-[Main result](#the-trapping-time) · [Numerical example](#numerical-example) · [Lean proof](#what-lean-verifies) · [Lean source on GitHub](https://github.com/stanczr-star/King/blob/main/RAR_Collapse_Taylor.lean) [ArXiv](https://arxiv.org/abs/2612.20737)
+[Main result](#the-trapping-time) · [Numerical example](#numerical-example) · [Lean proof](#what-lean-verifies) · [Lean source on GitHub](https://github.com/stanczr-star/King/blob/main/RAR_Collapse_Taylor.lean) · [ArXiv](https://arxiv.org/abs/2612.20737)
 
 ## What happens to light?
 
@@ -135,5 +135,5 @@ The construction starts close to trapping. **Can a small perturbation of a stati
 
 - [Pelle et al. (2024), *Imaging fermionic dark matter cores at the centre of galaxies*](https://doi.org/10.1093/mnras/stae2152). Section 2 describes the extended RAR model.
 - [Bors and Stańczy (2026), *Kinetic moment estimates and a one-sided Lyapunov barrier for the relativistic fermionic Michie–King equation*](https://arxiv.org/abs/2611.28278). This companion work studies the static problem.
-
+- [Bors and Stańczy (2026), *Trapping from rest for relativistic fermionic King data - a comparison of Einstein-Vlasov and Einstein-Euler collapse*](https://arxiv.org/abs/2612.20737)
 **Acknowledgement.** GPT-6.3 Astra (OpenAI) assisted with the mathematical derivation, manuscript preparation, Python implementation, Taylor estimates and Lean formalization.
