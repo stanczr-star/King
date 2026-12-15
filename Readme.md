@@ -117,12 +117,31 @@ The Python experiment in Appendix A of the manuscript evolves a local region aro
 
 ## What Lean verifies
 
+### Successful Lean verification
+
+[![Verify RAR collapse](https://github.com/stanczr-star/King/actions/workflows/blank.yml/badge.svg)](https://github.com/stanczr-star/King/actions/workflows/blank.yml)
+
+- **Status:** ✅ Success
+- **Date:** 15 December 2026
+- **Duration:** 3 minutes 58 seconds
+- **Workflow:** [Verify RAR collapse #2](https://github.com/stanczr-star/King/actions/runs/49476526792)
+- **Commit:** [`c6ef939`](https://github.com/stanczr-star/King/commit/c6ef939)
+- **Lean version:** 4.24.0
+- **Mathlib version:** 4.24.0
+- **Theorems audited:** 214
+- **Axioms:** `propext`, `Classical.choice`, `Quot.sound`
+- **No dependency on `sorryAx`**
+
+The formalization was successfully compiled and its axiom
+dependencies were checked independently on GitHub Actions.
+
 The [Lean 4 source](https://github.com/stanczr-star/King/blob/main/RAR_Collapse_Taylor.lean) targets Lean 4.24.0 and Mathlib 4.24.0. The two main entry points cover different steps of the argument.
 
 - `RAR.King.lemma_two` for the inequalities derived from the continuous RAR integrals.
 - `RAR.Taylor.metric_collapse` for the Taylor remainder estimates, the first crossing along the observer, strict trapping and the positive cubic delay.
 
 The second result assumes uniform bounds on metric derivatives, the initial data identities and the limiting field identities. The manuscript handles local existence, uniform regularity, propagation of the Einstein constraints and the connection to actual spacetime solutions. Those analytical steps remain outside the Lean proof.
+
 
 ## What follows from trapping?
 
