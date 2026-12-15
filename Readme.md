@@ -13,6 +13,11 @@ https://arxiv.org/abs/2612.20737 · 13 December 2026
 [Main result](#the-trapping-time) · [Numerical example](#numerical-example) · [Lean proof](#what-lean-verifies) · [Lean source on GitHub](https://github.com/stanczr-star/King/blob/main/RAR_Collapse_Taylor.lean) · [ArXiv](https://arxiv.org/abs/2612.20737) · [Presentation (PDF)](RAR_collapse_talk.pdf) · [Comic book – Boby and Dora: The Two Clocks (PDF)](Boby_and_Dora_The_Two_Clocks.pdf)
 ## What happens to light?
 
+![Formation of trapped spheres](king-light.gif)
+
+*The evolution of outgoing (blue) and ingoing (orange)
+light fronts. The dashed circle marks the initial radius.*
+
 Imagine a round shell of lamps flashing simultaneously. One wavefront travels inward and the other outward. Usually the outward wavefront grows. At the threshold its area is momentarily stationary. On a **future trapped sphere**, even the outward wavefront starts to shrink.
 
 | Sphere | Outgoing light | Ingoing light | Compactness |
