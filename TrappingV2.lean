@@ -171,7 +171,7 @@ theorem increasing_crossing {F : ℝ → ℝ} {a b : ℝ} (hab : a ≤ b)
 /-- Q is the perturbation of 1 - A*u in the outgoing null expansion.
 Magnitude controls the endpoint signs, while a secant bound controls the
 number of roots. M is the ingoing null expansion on the same path. -/
-theorem null_crossing {A d C : ℝ} (hA : 0 < A) (hd : 0 < d)
+theorem null_crossing {A d C : ℝ} (hA : 0 < A) (_hd : 0 < d)
     (hsmall : C * d^2 < 1) (hslope : C * d^2 < A)
     {Q M : ℝ → ℝ} (hc : ContinuousOn Q (Icc 0 (2/A)))
     (hQ : ∀ u ∈ Icc 0 (2/A), |Q u| ≤ C * d^2)
@@ -215,7 +215,6 @@ theorem leading_time {A d C u q : ℝ} (hA : 0 < A) (hd : 0 < d)
     have he : q = A*u - 1 := by linarith
     rw [he]
     field_simp
-    <;> ring
   rw [h, abs_div, abs_of_pos hA, abs_mul, abs_of_pos hd]
   calc
     d * |q| / A ≤ d * (C*d^2) / A :=
@@ -239,7 +238,7 @@ theorem delay_coefficient {w D JV JE : ℝ} (hw : 0 < 1+w)
   rw [hj]
   have hw' : 1+w ≠ 0 := ne_of_gt hw
   field_simp
-  <;> ring
+  ring
 
 /-- The subtracted root equations at u₀ supply the fifth-order delay. -/
 theorem timing_error {d v e u pV pE c C : ℝ}
@@ -325,7 +324,6 @@ theorem equal_radius_path {d c C : ℝ} {gap : ℝ → ℝ} (hd : 0 < d)
   have hcontra := mul_lt_mul_of_pos_right hgt (mul_pos hc h4)
   have heq : C/c*d^2*(c*d^4) = C*d^6 := by
     field_simp
-    <;> ring
   linarith only [hcontra, heq, hr]
 
 /-! ## The first slice
@@ -375,7 +373,7 @@ theorem first_location {l r A b G d C y : ℝ} {H : ℝ → ℝ}
   constructor
   · have he : d*y - (-(G/(A*b)))*d = d*(b*y + G/A)/b := by
       field_simp
-      <;> ring
+      ring
     rw [he, abs_div, abs_of_pos hb, abs_mul, abs_of_pos hd]
     calc
       d * |b*y+G/A| / b ≤ d * (C*d^2) / b :=
@@ -399,7 +397,7 @@ theorem complete_square {A b : ℝ} (hA : 0 < A) (hb : 0 < b) (G y : ℝ) :
     bowl A b G y + G^2/(2*A^3*b) = b/(2*A)*(y + G/(A*b))^2 := by
   unfold bowl
   field_simp
-  <;> ring
+  ring
 
 /-- Compare the true minimizer with the vertex of the limiting quadratic.
 A uniform value estimate alone controls the minimum to order d⁵. -/
@@ -457,7 +455,7 @@ theorem refine_time {A d u v p p₀ B K L : ℝ} (hA : 0 < A) (hd : 0 < d)
     constructor <;> linarith
   have hid : d*v - (d*u + d^3*(p₀/A)) = d*(A*v - A*u - d^2*p₀)/A := by
     field_simp
-    <;> ring
+    ring
   rw [hid, abs_div, abs_of_pos hA, abs_mul, abs_of_pos hd]
   calc
     _ ≤ d*((K+L*B)*d^4)/A :=
@@ -959,7 +957,7 @@ theorem distinguished_bound {w d s M K : ℝ} (hw : 0 < w) (hd : d^2 ≤ 1)
   have he : (1-w)/(2*(1+w))*d^2 = d^2/(1+w)-d^2/2 := by
     have h : 0 < 1+w := by positivity
     field_simp
-    <;> ring
+    ring
   rw [he]
   linarith only [radius_start hd, hm, (abs_le.mp hpath).1]
 
@@ -992,7 +990,7 @@ theorem frame_acceleration {a A C Hx : ℝ} (ha : 1 < a) (hc : C < 1)
   rw [htov]
   unfold acceleration
   field_simp
-  <;> ring
+  ring
 
 theorem acceleration_neg {a A C : ℝ} (ha : 1 < a) (hA : 0 < A) (hc : C < 1) :
     acceleration a A C < 0 := by
@@ -1008,7 +1006,6 @@ theorem compactness_second_derivative {a : ℝ} (ha : 1 < a) (A C : ℝ) :
   by_cases h : 1-C = 0
   · simp [h]
   field_simp
-  <;> ring
 
 theorem growth_pos {a A C : ℝ} (ha : 1 < a) (hA : 0 < A) (hc : C < 1) :
     0 < growth a A C := by
@@ -1061,14 +1058,14 @@ theorem radiation_reduction {x y : ℝ} (hx : x < 7/3) :
   have h : 0 < 7-3*x := by linarith
   unfold radiationY
   field_simp
-  <;> ring
+  ring
 
 theorem lyapunov_identity {x y : ℝ} (hx : x < 7/3) (hy : 0 < y) :
     dissipation x y = -(12*(x-1)^2+2*(y-1)^2)/(7-3*x) := by
   have h : 0 < 7-3*x := by linarith
   unfold dissipation radiationX radiationY
   field_simp
-  <;> ring
+  ring
 
 theorem lyapunov_strict {x y : ℝ} (hx : x < 7/3) (hy : 0 < y)
     (hne : x ≠ 1 ∨ y ≠ 1) : dissipation x y < 0 := by
@@ -1143,7 +1140,7 @@ theorem shell_limits {x y : ℕ → ℝ} (a : ℝ)
       by_cases ha : a = 0
       · simp [ha]
       field_simp
-      <;> ring
+      ring
     rw [← he]
     exact (hA.div hC hne).const_mul _
   · have he : 2*((a^2-1)*((2:ℝ)/7)^2/(4/7)) = 2*(a^2-1)/7 := by ring
@@ -1357,3 +1354,105 @@ theorem physical_path (P : Parameters) {H : ℝ} (hh : 0 < H)
     (fun x hx y hy hxy => hsec x hx y hy hxy.le)
 
 end Trapping
+
+/-!
+# Consequences of the uniform estimates
+These results combine the previous pointwise lemmas into conclusions
+for the whole family of small positive parameters. The radius theorem
+takes the two separate ray estimates as its input.
+-/
+
+namespace Trapping.Consequences
+open RAR King Set Filter Topology Asymptotics
+
+/-- Subtracting the two separate fourth-order expansions on a path. -/
+theorem subtract_radii {v e r d x c a b g h K : ℝ}
+    (hv : |v - (r + d^4*((x-1)*a+g))| ≤ K*d^6)
+    (he : |e - (r + d^4*((x-1)*b+h))| ≤ K*d^6)
+    (hp : a-b = c) (hj : g-h = c/4) :
+    |v-e - (x-3/4)*c*d^4| ≤ (2*K)*d^6 := by
+  have hh : (x-1)*a+g - ((x-1)*b+h) = (x-3/4)*c := by
+    linarith only [hj, hp, congrArg (fun z : ℝ => x*z) hp]
+  obtain ⟨hl,hu⟩ := abs_le.mp hv
+  obtain ⟨hl',hu'⟩ := abs_le.mp he
+  apply abs_le.mpr
+  constructor <;> linarith only [hl,hu,hl',hu',congrArg (fun z : ℝ => d^4*z) hh]
+
+/-- At fixed speed, the cubic time estimate follows from the two
+root equations and the difference in the fourth metric derivatives. -/
+theorem compare_roots {w D JV JE b G d x v e K : ℝ}
+    (hw : 0 < 1+w) (hj : JV-JE = D/4) :
+    let A := (1+w)/2
+    let u := 1/A
+    |v-(d*u + d^3*(Paths.correction A b G JV u (x*u)/A))| ≤ K*d^5 →
+    |e-(d*u + d^3*(Paths.correction A b G JE u (x*u)/A))| ≤ K*d^5 →
+    |v-e-2*D/(3*(1+w)^4)*d^3| ≤ 2*K*d^5 := by
+  intro A u hv he
+  apply Paths.timing_error hv he
+  rw [← sub_div, Paths.jump_correction]
+  exact Paths.delay_coefficient hw hj
+
+/-- The order-five error for either the normalized proper clock or
+the affine clock. The physical sign comes from the actual RAR integrals. -/
+theorem compare_clocks (P : Parameters) {H : ℝ} (hh : 0 < H)
+    {V E : ℝ → ℝ} {p : ℕ} (hp : p = 1 ∨ p = 2)
+    {d a b U W K L C : ℝ} (hd : 0 < d) (ha : 0 ≤ a) (hab : a ≤ b)
+    (hu : a ≤ U*d) (hw : b-a ≤ W*d^3) (hk : 0 ≤ K) (hl : 0 ≤ L)
+    (hs : L*d^2 ≤ 1) (hv : Continuous V) (he : Continuous E)
+    (hV : ∀ t ∈ Icc 0 b, |V t - 1| ≤ L*d^2)
+    (hE : ∀ t ∈ Icc 0 a, |E t - 1| ≤ L*d^2)
+    (hmatch : ∀ t ∈ Icc 0 a, |V t - E t| ≤ K*d^4) :
+    let c := delay (ratio P H) (sound P H) (moment4 P H)
+    let B := C + 4*U*K + 4*W*L
+    |b-a-c*d^3| ≤ C*d^5 → B*d^2 < c →
+    0 < c ∧ Clocks.clock E p a < Clocks.clock V p b ∧
+    |Clocks.clock V p b - Clocks.clock E p a - c*d^3| ≤ B*d^5 := by
+  intro c B ht hsmall
+  obtain ⟨h₁,h₂⟩ := Clocks.two_errors hp hd ha hab hu hw hk hl hs hv he hV hE hmatch
+  have h := Paths.clock_transfer ht h₁ h₂
+  exact ⟨delay_pos (state P hh), Paths.delay_positive hd hsmall h, h⟩
+
+/-- In a non-RAR state a negative coefficient reverses the order. -/
+theorem negative_delay {v e c d K : ℝ}
+    (hd : 0 < d) (hs : K*d^2 < -c)
+    (ht : |v-e - c*d^3| ≤ K*d^5) : v < e := by
+  linarith only [(abs_le.mp ht).2, mul_lt_mul_of_pos_right hs (pow_pos hd 3)]
+
+/-- A uniform error bound gives a fifth-order asymptotic estimate. -/
+theorem clock_order {v e : ℝ → ℝ} {c K : ℝ}
+    (h : ∀ᶠ d in small, |v d - e d - c*d^3| ≤ K*d^5) :
+    (fun d => v d - e d - c*d^3) =O[small] (fun d => d^5) := by
+  refine Asymptotics.IsBigO.of_bound K ?_
+  filter_upwards [h, dpos] with d hd hd'
+  simpa only [Real.norm_eq_abs, abs_of_pos (pow_pos hd' 5)] using hd
+
+/-- Eventual uniqueness and second-order location of the equal-radius
+path. The graph need not be continuous in the small parameter. -/
+theorem path_family (P : Parameters) {H : ℝ} (hh : 0 < H)
+    (gap : ℝ → ℝ → ℝ) (K : ℝ) :
+    let c := delay (ratio P H) (sound P H) (moment4 P H)
+    (∀ᶠ d in small, ContinuousOn (gap d) (Icc 0 1) ∧
+      DifferentiableOn ℝ (gap d) (Ioo 0 1) ∧
+      (∀ x ∈ Icc (0:ℝ) 1, |gap d x - (x-3/4)*c*d^4| ≤ K*d^6) ∧
+      (∀ x ∈ Ioo (0:ℝ) 1, |deriv (gap d) x - c*d^4| ≤ K*d^6)) →
+    (∀ᶠ d in small, gap d 0 < 0 ∧ 0 < gap d 1 ∧
+      ∃! x, x ∈ Icc 0 1 ∧ gap d x = 0) ∧
+    (∀ ξ : ℝ → ℝ, (∀ᶠ d in small, ξ d ∈ Icc 0 1 ∧ gap d (ξ d) = 0) →
+      (fun d => ξ d - 3/4) =O[small] (fun d => d^2)) := by
+  intro c h
+  have hc : 0 < c := delay_pos (state P hh)
+  have hl : Tendsto (fun d : ℝ => K*d^2) small (𝓝 0) := by
+    simpa using (dzero.pow 2).const_mul K
+  have hs := hl.eventually_lt_const (show 0 < c/4 by positivity)
+  constructor
+  · filter_upwards [h, hs, dpos] with d hd hk hp
+    obtain ⟨h₁,h₂,_,h₃,_⟩ := physical_path P hh hp hd.1 hd.2.1 hk hd.2.2.1 hd.2.2.2
+    exact ⟨h₁,h₂,h₃⟩
+  · intro ξ hz
+    refine Asymptotics.IsBigO.of_bound (K/c) ?_
+    filter_upwards [h, hs, dpos, hz] with d hd hk hp hx
+    have Hx := (physical_path P hh hp hd.1 hd.2.1 hk hd.2.2.1 hd.2.2.2).2.2.2.2
+      (ξ d) hx.1 hx.2
+    simpa only [Real.norm_eq_abs, abs_of_pos (pow_pos hp 2)] using Hx
+
+end Trapping.Consequences

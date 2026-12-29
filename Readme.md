@@ -5,12 +5,37 @@
 
 *Trapping from rest for relativistic fermionic King data*\
 *A comparison of Einstein–Vlasov and Einstein–Euler collapse*\
-https://arxiv.org/abs/2612.20737 · 13 December 2026
+https://arxiv.org/abs/2612.20737 · First posted 13 December 2026
 
 **Robert Stańczy** · Instytut Matematyczny, University of Wrocław, Poland  
 **Dorota Bors** · Faculty of Mathematics and Computer Science, University of Lodz, Poland
 
-[Main result](#the-trapping-time) · [Numerical example](#numerical-example) · [Lean proof](#what-lean-verifies) · [Lean source on GitHub](https://github.com/stanczr-star/King/blob/main/RAR_Collapse_Taylor.lean) · [ArXiv](https://arxiv.org/abs/2612.20737) · [Presentation (PDF)](RAR_collapse_talk.pdf) · [Comic book – Boby and Dora: The Two Clocks (PDF)](Boby_and_Dora_The_Two_Clocks.pdf)
+[Main result](#the-trapping-time) · [Numerical example](#numerical-example) · [Lean proof](#what-lean-verifies) · [Lean for v1](RAR_Collapse_Taylor.lean) · [Lean for v2](TrappingV2.lean) · [ArXiv](https://arxiv.org/abs/2612.20737) · [Presentation (PDF)](RAR_collapse_talk.pdf) · [Comic book – Boby and Dora: The Two Clocks (PDF)](Boby_and_Dora_The_Two_Clocks.pdf)
+
+## The revised paper
+
+[Revised manuscript (PDF)](Trapping/Trapping_v2.pdf) · [LaTeX](Trapping/Trapping_v2.tex) · [Python and data](Trapping/) · [First version (PDF)](Trapping/archive/Trapping_v1.pdf) · [Original repository](https://github.com/stanczr-star/King/tree/3af48f42a7788107f62cd7c196e4c982f278890a)
+
+The revision was submitted to arXiv on 29 December 2026. The [13 December preprint](https://arxiv.org/abs/2612.20737v1) remains available under its original version number. The presentation and comic accompany the first version. See the [Lean proof map](Verification.md) for all ten numbered results in v2.
+
+**Which marginal sphere is larger?** Let $s_i(\xi)$ be the radius when the outward expansion first vanishes on the path $x=\xi t$. Each evolution is evaluated at its own crossing. Write $c_d=C_{\mathrm{RAR}}>0$ for the coefficient of the kinetic time delay. Then
+
+$$
+\frac{s_V(\xi)-s_E(\xi)}{R_\ast}
+ =(\xi-3/4)c_d\delta^4+O(\delta^6).
+$$
+
+| Measurement | Leading coefficient of the radius difference divided by $R_\ast\delta^4$ |
+| --- | ---: |
+| Marked observer | $-3c_d/4$ |
+| Equal radii | $0$ at the limiting path speed $3/4$ |
+| Outgoing null ray | $c_d/4$ |
+
+There is a unique equal-radius path in this family, with $\xi_\delta=3/4+O(\delta^2)$. The proof controls one derivative of the error with respect to the path speed. The time delay now has an $O(\delta^5)$ remainder. An example outside the RAR family reverses its sign.
+
+The paper also constructs smooth kinetic data preserving three initial moments and obtains lower bounds on the final Bondi mass. These global conclusions apply to the smooth data. The [scope table](Verification.md) identifies the hypotheses used in each Lean proof, including those taken from the analytical argument.
+
+
 ## What happens to light?
 
 ![Formation of trapped spheres](king-light.gif)
@@ -61,7 +86,7 @@ $$
 Strictly trapped spheres occur immediately after the crossing. The **delay for collisionless matter** is positive and cubic in $\delta$.
 
 $$
-\frac{\tau_V-\tau_E}{R_{\ast}}=C_{\mathrm{RAR}}\,\delta^3+o(\delta^3),
+\frac{\tau_V-\tau_E}{R_{\ast}}=C_{\mathrm{RAR}}\,\delta^3+O(\delta^5),
 \qquad C_{\mathrm{RAR}}>0.
 $$
 
@@ -122,7 +147,17 @@ The Python experiment in Appendix A of the manuscript evolves a local region aro
 
 ## What Lean verifies
 
-### Successful Lean verification
+### Extended verification for the revised paper
+
+[Extended Lean source](TrappingV2.lean) · [Proof map and hypotheses](Verification.md) · [All audited declarations](Audit.lean) · [Workflow history](https://github.com/stanczr-star/King/actions/workflows/blank.yml)
+
+The original 214 entries are joined by 91 proofs covering parts of every numbered result in the revised paper. Run `sh verify-collapse.sh` from the repository root with Elan installed. Lean and Mathlib are pinned to 4.24.0.
+
+For example, `Trapping.physical_path` computes the sign of the delay from the actual King integrals and uses bounds on the radius difference and its derivative to prove a unique equal-radius path, with a quantitative location estimate. `Trapping.Bondi.focus` proves that a uniformly focusing outgoing ray reaches a first marginal sphere before the end of the given affine interval. Passing to the final mass requires a separate outermost-horizon comparison.
+
+The code does not construct a global spacetime. The proof map lists which regularity, field and continuation estimates must be supplied. The following report is for the original version only.
+
+### First-version Lean verification
 
 [![Verify RAR collapse](https://github.com/stanczr-star/King/actions/workflows/blank.yml/badge.svg)](https://github.com/stanczr-star/King/actions/workflows/blank.yml)
 
@@ -145,7 +180,7 @@ The [Lean 4 source](https://github.com/stanczr-star/King/blob/main/RAR_Collapse_
 - `RAR.King.lemma_two` for the inequalities derived from the continuous RAR integrals.
 - `RAR.Taylor.metric_collapse` for the Taylor remainder estimates, the first crossing along the observer, strict trapping and the positive cubic delay.
 
-The second result assumes uniform bounds on metric derivatives, the initial data identities and the limiting field identities. The manuscript handles local existence, uniform regularity, propagation of the Einstein constraints and the connection to actual spacetime solutions. Those analytical steps remain outside the Lean proof.
+The second result assumes uniform bounds on metric derivatives, the initial data identities and the limiting field identities. The extension checks a fixed-point argument and propagation from the two Bianchi transport identities. The derivation of those identities, the invariant regularity bounds and the construction of the spacetime remain analytical inputs.
 
 
 ## What follows from trapping?
@@ -160,5 +195,6 @@ The construction starts close to trapping. **Can a small perturbation of a stati
 
 - [Pelle et al. (2024), *Imaging fermionic dark matter cores at the centre of galaxies*](https://doi.org/10.1093/mnras/stae2152). Section 2 describes the extended RAR model.
 - [Bors and Stańczy (2026), *Kinetic moment estimates and a one-sided Lyapunov barrier for the relativistic fermionic Michie–King equation*](https://arxiv.org/abs/2611.28278). This companion work studies the static problem.
-- [Bors and Stańczy (2026), *Trapping from rest for relativistic fermionic King data - a comparison of Einstein-Vlasov and Einstein-Euler collapse*](https://arxiv.org/abs/2612.20737)
-**Acknowledgement.** GPT-6.3 Astra (OpenAI) assisted with the mathematical derivation, manuscript preparation, Python implementation, Taylor estimates and Lean formalization.
+- [Stańczy and Bors (2026), *Trapping from rest for relativistic fermionic King data - a comparison of Einstein-Vlasov and Einstein-Euler collapse*](https://arxiv.org/abs/2612.20737)
+
+**Acknowledgement.** The authors used OpenAI ChatGPT, including GPT-6.3 Astra in the original work, for mathematical derivations, preparation of the manuscript, numerical tests and Lean formalization.

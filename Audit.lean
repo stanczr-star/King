@@ -310,3 +310,10 @@ radius proofs and are covered through their transitive dependencies. -/
 
 #print axioms Trapping.physical_margin
 #print axioms Trapping.physical_path
+
+#print axioms Trapping.Consequences.subtract_radii
+#print axioms Trapping.Consequences.compare_roots
+#print axioms Trapping.Consequences.compare_clocks
+#print axioms Trapping.Consequences.negative_delay
+#print axioms Trapping.Consequences.clock_order
+#print axioms Trapping.Consequences.path_family
