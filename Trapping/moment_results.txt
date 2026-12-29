@@ -1,0 +1,21 @@
+Three matched moments: rho, p and rho*q. Relative error is the largest of the three.
+b denotes bump amplitudes. Margin bounds the occupation from below on the three bands.
+c_d is the cubic coefficient in units of R_m. All results are quadrature diagnostics.
+H=0.40  a=0.1442254836  q=0.0084031568  c_d=0.113512107057
+  epsilon       max|b|    min margin   relative error    |change in c_d|
+  1.00e-03    6.8520e-04    1.4971e-01      2.776e-15         2.776e-17
+  5.00e-04    1.7252e-04    1.4971e-01      2.776e-15         1.110e-16
+  2.50e-04    4.3282e-05    1.4971e-01      2.998e-15         2.776e-17
+  Observed orders of max|b| on halving epsilon: 1.9898 1.9949
+H=0.50  a=0.1732685854  q=0.0123958776  c_d=0.126824067509
+  epsilon       max|b|    min margin   relative error    |change in c_d|
+  1.00e-03    2.2745e-03    3.1565e-01      7.550e-15         2.776e-17
+  5.00e-04    5.7125e-04    3.1565e-01      7.772e-15         2.776e-17
+  2.50e-04    1.4314e-04    3.1565e-01      8.327e-15         2.776e-17
+  Observed orders of max|b| on halving epsilon: 1.9934 1.9967
+H=0.65  a=0.2103209867  q=0.0190384319  c_d=0.140000293259
+  epsilon       max|b|    min margin   relative error    |change in c_d|
+  1.00e-03    8.0583e-03    5.0788e-01      1.432e-14         1.388e-16
+  5.00e-04    2.0211e-03    5.0788e-01      1.432e-14         1.665e-16
+  2.50e-04    5.0608e-04    5.0788e-01      1.488e-14         8.327e-17
+  Observed orders of max|b| on halving epsilon: 1.9954 1.9977

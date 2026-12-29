@@ -1,0 +1,10 @@
+delta=0.1250000 Euler  max null residual=1.3400e-12
+delta=0.1250000 Vlasov max null residual=6.1995e-13
+delta=0.0625000 Euler  max null residual=3.5927e-13
+delta=0.0625000 Vlasov max null residual=1.6609e-13
+delta=0.0312500 Euler  max null residual=5.3735e-14
+delta=0.0312500 Vlasov max null residual=2.6978e-14
+delta=0.0156250 Euler  max null residual=1.4766e-14
+delta=0.0156250 Vlasov max null residual=9.7700e-15
+delta=0.0078125 Euler  max null residual=1.3434e-14
+delta=0.0078125 Vlasov max null residual=1.0436e-14
