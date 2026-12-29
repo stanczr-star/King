@@ -1,0 +1,1210 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,xcolor,microtype,fancyhdr}
+\usepackage[left=25mm,right=25mm,top=25mm,bottom=25mm,headheight=14pt]{geometry}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\definecolor{burnt}{HTML}{B54524}
+\usepackage{hyperref}
+\definecolor{ink}{HTML}{152F47}
+\definecolor{teal}{HTML}{006964}
+\hypersetup{colorlinks=true,urlcolor=teal,linkcolor=teal,citecolor=teal,
+  pdfauthor={Robert Stańczy and Dorota Bors},
+  pdftitle={Trapping from rest for relativistic fermionic King data - A comparison of Einstein-Vlasov and Einstein-Euler collapse}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{teal}RAR matter in spherical symmetry}
+\fancyhead[R]{\small\sffamily\color{ink}Trapping from rest}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}R. Stańczy and D. Bors}
+\fancyfoot[R]{\small\sffamily\thepage}
+\renewcommand{\headrulewidth}{.35pt}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{cor}[theorem]{Corollary}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\V}{\mathrm V}
+\newcommand{\E}{\mathrm E}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cC}{\mathcal C}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\dt}{\partial_t}
+\newcommand{\dx}{\partial_x}
+\newcommand{\sect}[1]{\section{\texorpdfstring{\color{ink}#1}{#1}}}
+\newcommand{\subt}[1]{\par\medskip\noindent\textbf{\color{teal}#1}\quad}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{\nolinkurl{https://doi.org/#1}}}
+\setlength{\parindent}{1.2em}
+\setlength{\parskip}{1.2pt}
+\setlength{\abovedisplayskip}{7pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{7pt plus 2pt minus 2pt}
+\allowdisplaybreaks
+\raggedbottom
+
+\setlength{\emergencystretch}{2em}
+\widowpenalty=7000 \clubpenalty=7000
+\usepackage{needspace}
+\let\oldsect\sect
+\renewcommand{\sect}[1]{\par\Needspace{6\baselineskip}\oldsect{#1}}
+\urlstyle{same}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\LARGE\bfseries\color{ink}Trapping from rest for relativistic fermionic King data\par}
+\vspace{2mm}
+{\large\color{teal}A comparison of Einstein--Vlasov and Einstein--Euler collapse\par}
+\vspace{4mm}
+{\large\bfseries Robert Stańczy\textsuperscript{1,*}\quad and\quad Dorota Bors\textsuperscript{2}\par}
+\vspace{2mm}
+{\small\textsuperscript{1}Mathematical Institute, University of Wrocław, Wrocław, Poland\\
+\textsuperscript{2}Faculty of Mathematics and Computer Science, University of Łódź, Łódź, Poland\\
+\textsuperscript{*}Correspondence to \href{mailto:Robert.Stanczy@uwr.edu.pl}{Robert.Stanczy@uwr.edu.pl}
+\enspace$\cdot$\enspace D. Bors \href{mailto:Dorota.Bors@wmii.uni.lodz.pl}{Dorota.Bors@wmii.uni.lodz.pl}\\
+\footnotesize ORCID\enspace R. Stańczy \href{https://orcid.org/0000-0003-3317-2012}{0000-0003-3317-2012}
+\qquad D. Bors \href{https://orcid.org/0000-0001-9546-6978}{0000-0001-9546-6978}\par}
+\end{center}
+
+\noindent\textbf{Abstract.}
+We compare a collisionless gas and a perfect fluid with the same initial geometry and stress tensor in spherical symmetry. We construct regular, asymptotically flat, time-symmetric data whose maximum compactness is $1-\delta^2$. Both evolutions form strictly future trapped spheres. For the truncated Ruffini--Arg\"uelles--Rueda distribution and its moment barotrope, the kinetic crossing occurs later by a positive cubic term with a fifth-order remainder. We bound its coefficient from below in terms of the initial pressure-to-density ratio. The proof gives a common time of existence as $\delta$ tends to zero and controls the moving momentum boundary. Along paths defined by the initial null labels, the difference between the two marginal radii changes sign exactly once, at speed $3/4+O(\delta^2)$. We also locate the first marginal sphere on the associated slices. Smooth kinetic data preserving three moments on an inner region containing the compactness maximum retain the comparison and yield lower bounds for the final Bondi mass. A two-scale occupation reverses the time ordering. For dilated equilibria we derive a common initial acceleration law on shrinking shells.
+
+\smallskip\noindent{\small\textbf{Keywords.} Einstein--Vlasov system, Einstein--Euler system, trapped surfaces, kinetic moments, Bondi mass. \quad \textbf{MSC 2020.} 83C55, 83C57, 35Q76, 35Q83, 35Q31.}
+
+\sect{Introduction}
+A cloud of particles can be at rest as a whole and still exert pressure. If the momenta are isotropically distributed, a perfect fluid at rest with the same energy density and pressure has exactly the same stress tensor. Suppose we give the gas and the fluid the same initial geometry as well. How much time elapses in each model before gravity traps light?
+
+Consider the two families of light rays emitted orthogonally from a round sphere. On our initial slice the outgoing rays sweep out spheres of increasing area and the ingoing rays sweep out spheres of decreasing area. On a future trapped sphere both areas decrease. We record when the outgoing expansion first vanishes while the ingoing expansion remains negative. This local measurement requires no knowledge of the eventual location of an event horizon.
+
+The two models differ in how pressure responds to collapse. In the Einstein--Euler system the energy density determines the pressure through an equation of state. We obtain this relation from the same family of distributions that we use for the gas. In the Einstein--Vlasov system each particle follows a geodesic, and radial and tangential momenta can evolve differently even from isotropic initial data.
+
+We choose data close to trapping, so the outgoing expansion starts small. Time symmetry makes the first time derivative of radial pressure vanish. The second derivative involves a fourth velocity moment in the gas and the slope of the equation of state in the fluid. The difference enters the fourth time derivative of the areal radius. For the fermionic King law it produces a cubic delay in the onset of trapping for the gas. A second isotropic distribution reverses the order.
+
+\Needspace{13\baselineskip}\subt{Initial data and the observer.}We use $G=c=1$. Fix a local Ruffini--Arg\"uelles--Rueda (RAR) state of energy density $\rho_*>0$ and pressure $p_*$. Write $w=p_*/\rho_*$ and $R_*=(8\pi\rho_*)^{-1/2}$. The family in Section~\ref{sec:data} has
+\[
+  \max_r\frac{2m_0(r)}r=1-\delta^2,\qquad
+  r_\delta=R_*\sqrt{1-\delta^2},\qquad 0<\delta<1 ,
+\]
+where $m_0(r)$ is the mass inside areal radius $r$ on the initial slice and $r_\delta$ is the unique maximizer. The indices $\E$ and $\V$ stand for Einstein--Euler and Einstein--Vlasov. Both the initial spatial metric and the stress tensor agree throughout the cloud, and the second fundamental form vanishes.
+
+To compare clocks in two different spacetimes, label the initial radial line by signed proper distance $x$ from the sphere at $r_\delta$, increasing outwards. For each small $t>0$ intersect the future outgoing ray from $x=-t$ with the future ingoing ray from $x=t$. These intersections trace a timelike observer in each spacetime. The observer measures proper time from the initial slice.
+\begin{theorem}[Trapping time and kinetic delay]\label{main}
+For every fixed admissible profile and fixed RAR parameters, there is a $\delta_0>0$ such that for $0<\delta<\delta_0$ both developments contain strictly future trapped round spheres. For this observer, the first vanishing of the outgoing expansion occurs at proper time
+\begin{equation}\label{leading}
+ \boxed{\quad\frac{\tau_i}{R_*}=\frac{2\delta}{1+w}+O(\delta^3),\qquad
+ i=\E,\V .\quad}
+\end{equation}
+The ingoing expansion is then negative. With the slope $a$ and moment $q$ of Section~\ref{sec:mom},
+\begin{equation}\label{delay}
+ \frac{\tau_\V-\tau_\E}{R_*}
+ =\frac{2\cD}{3(1+w)^4}\,\delta^3+O(\delta^5),\qquad
+ \cD=a(1+w)(1+3w)-(5w-1)(w-q) .
+\end{equation}
+In particular $\cD>9w/5$.
+\end{theorem}
+\noindent The scale of the delay can be read from the initial geometry. In the coordinates fixed by the initial null labels, let $R(t,x)$ denote the areal radius and put $L_+=R_t+R_x$. This is the rate of change of $R$ along outgoing light rays parametrized by $t$. At the marked sphere both models start with $L_+=\delta$ and the same initial acceleration $R_{tt}=\partial_t L_+=-\sqrt{1-\delta^2}(1+w)/(2R_*)$. Thus the leading crossing time is of order $R_*\delta$. A fourth-order difference in $R$ gives a cubic difference in $L_+$ and shifts its simple zero by order $R_*\delta^3$. Sections~\ref{sec:time}--\ref{paths} compute its coefficient and show that the conversion to proper time preserves it.
+
+\Needspace{7\baselineskip}\subt{The two measurements.}Theorem~\ref{pathsThm} proves the error bound in \eqref{delay} and treats $x=\xi t$ for every $0\le\xi\le1$. If $s_i(\xi)$ is the areal radius at the respective marginal event and $c_{\rm d}$ is the coefficient in \eqref{delay}, then
+\[
+  \frac{s_\V(\xi)-s_\E(\xi)}{R_*}
+      =(\xi-3/4)c_{\rm d}\delta^4+O_{C^1}(\delta^6).
+\]
+In particular a later kinetic crossing entails a smaller radius for the marked observer and a larger radius on the outgoing ray. We also compute the displacement of the first marginal sphere on the prescribed slices. Theorem~\ref{smoothth} transfers the local laws to smooth kinetic data and turns the outward-ray estimate into a lower bound for the final Bondi mass.
+
+\subt{Relation to earlier work.}Spherical collapse for collisionless matter has a substantial history \cite{AR10,AR,DR,Rtrap}. Andr\'easson and Rein give explicit trapping criteria \cite{AR10} and construct collapse close to dust \cite{AR}. For fluids, Burtscher and LeFloch \cite{BL} treat spherical data of bounded variation. X. An and S. Yu (\arx{2610.21124}) obtain trapped surfaces from shear or fluid injection. The self-similar approach of Guo, Had\v zi\'c and Jang includes both Newtonian collapse \cite{GHJ} and a relativistic construction of visible singularities \cite{GHJrel}.
+
+Had\v zi\'c, Lin and Rein \cite{HLR} compare self-gravitating kinetic and fluid matter through the linearized dynamics at equilibrium. We compare the nonlinear evolutions at matched initial stress, starting near a marginal sphere. The main analytic issue is to obtain a time of existence independent of $\delta$ even though the proper length of the region around the maximum diverges. Lemma~\ref{local} and Appendix~\ref{app:taylor} give the required estimates, including control of the moving boundary in momentum space. Section~\ref{sec:counter} shows how the sign of the delay depends on the distribution. The compactness bounds for static RAR solutions in the related work of Bors and Stańczy (\arx{2611.28278}) separate those equilibria from the regime $\delta\downarrow0$.
+
+\subt{Connection with equilibrium.}Sections~\ref{dil} and~\ref{sec:shell} give initial acceleration and compactness growth for dilations of the Tolman--Oppenheimer--Volkoff (TOV) equilibria. A dilation changes total mass. Small outward dilations ($\alpha>1$) produce inward initial acceleration. Trapping from a small perturbation of a static star remains open.
+\sect{The RAR state and a strict slope inequality}\label{sec:mom}
+The extended RAR model uses a truncated fermionic occupation law \cite{RAR}. Use momenta in particle rest-mass units, let $u$ be the momentum magnitude and $e(u)=\sqrt{1+u^2}$. Fix $\kappa,K>0$ and $0\leq\chi<\infty$. For $H>0$ put
+\[
+ \Phi(y)=
+ \begin{cases}
+ \dfrac{1-e^{(y-1)/\kappa}}{1+\chi e^{(y-1)/\kappa}},&y<1,\\
+ 0,&y\geq1,
+ \end{cases}
+ \qquad f_H(u)=\Phi(e^{-H}e(u)).
+\]
+The constants are held fixed in the initial family and in the fluid equation of state. With $K$ absorbing the angular factor and $u_m=\sqrt{e^{2H}-1}$, the moments are
+\begin{equation}\label{mom}
+ \rho(H)=K\int_0^{u_m} f_H e\,u^2\dd u,\qquad
+ p(H)=\frac K3\int_0^{u_m} f_H\frac{u^4}{e}\dd u .
+\end{equation}
+At any positive state set
+\begin{equation}\label{qdef}
+ w=\frac p\rho,\qquad a=\frac{p_H}{\rho_H},\qquad
+ q=\frac{K}{15\rho}\int_0^{u_m} f_H\frac{u^6}{e^3}\dd u .
+\end{equation}
+Here subscripts on $p,\rho$ denote derivatives. In the time formulas we evaluate $w,a,q$ at the chosen $H_*$. In particular $q$ is a dimensionless fourth velocity moment.
+\begin{lemma}[Slope and a lower bound for the delay]\label{slope}
+At every $H>0$ one has $p_H=\rho+p$, $0<w<a<1/3$ and $0<q<w/5$. The quantity $\cD$ in \eqref{delay} and the dimensionless cubic coefficient satisfy
+\[
+ \boxed{\quad \cD>\frac95 w,\qquad
+ c_{\rm d}:=\frac{2\cD}{3(1+w)^4}>\frac{6w}{5(1+w)^4} .\quad}
+\]
+\end{lemma}
+\begin{proof}
+Set $(A,B,C)=\int_0^{u_m}(u^4,u^2,1) f_H\,\dd u/e$. The cutoff term vanishes in differentiation. Using $\partial_H f_H=-(e^2/u)\partial_u f_H$ in the interior and integrating by parts gives
+\[
+ \rho=K(A+B),\quad p=KA/3,\quad
+ p_H=\rho+p,\quad \rho_H=K(4A+5B+C),\quad
+ a=\frac{4A+3B}{3(4A+5B+C)}<\frac13 .
+\]
+Use the probability measure $\dd\mu=K f_H e\,u^2\dd u/\rho$. For $y=e^{-H}e(u)<1$ put $\ell(y)=\log\Phi(y)$. The logarithms of the numerator and denominator give $\ell'<0$ and $\ell''<0$. Thus $-y\ell'(y)$ increases strictly with $u$. Differentiation of the normalized integral gives
+\[
+ w_H=\operatorname{Cov}_{\mu}\!\left(\frac{u^2}{3e^2},-y\ell'(y)\right)>0 .
+\]
+The score is integrable since $\Phi$ vanishes linearly. Strictness follows by integrating the product of the two increasing differences over $\mu\otimes\mu$. Hence $a-w=\rho w_H/\rho_H>0$. Also $0<q=\int (u/e)^4\dd\mu/15<w/5$.
+
+For $5w\le1$ use $w-q>4w/5$ and $a>w$ to obtain
+\[
+ \frac{\cD}{w}>(1+w)(1+3w)+\frac45(1-5w)=\frac95+3w^2 .
+\]
+For $5w>1$ use $w-q<w$ instead. Then
+\[
+ \frac{\cD}{w}>(1+w)(1+3w)-(5w-1)
+   =\frac{23}{12}+3\left(w-\frac16\right)^2>\frac95 .
+\]
+Multiplication by $2w/[3(1+w)^4]$ gives the asserted bound on $c_{\rm d}$.
+\end{proof}
+
+\subt{Vacuum.}Putting $u=u_m z$ in \eqref{mom} gives $\rho=H^{5/2}b(H)$, with $b$ analytic near zero and $b(0)>0$. Indeed the occupation factor is $H(1-z^2)$ times an analytic positive factor there. Thus $p\sim(2/7)H\rho$ and $a\sim2H/5$. At the other endpoint $\rho\to\infty$ by integrating over any fixed interior fraction of $u_m$. This defines $p=p(\rho)$ for all positive densities.
+
+\sect{Initially untrapped data with a regular centre}\label{sec:data}
+Choose a smooth, nonnegative shape $d(s)$, constant and positive near $s=0$, positive up to a finite edge and zero beyond, with $d^{1/5}$ smooth. Assume
+\begin{equation}\label{shape}
+ B(s)=\frac1s\int_0^s z^2 d(z)\dd z,\quad
+ B(1)=d(1)=1,\quad B(s)<1\ (s\ne 1),\quad B''(1)<0 .
+\end{equation}
+Define $B(0)=0$. With $s=r/r_\delta$ prescribe
+\[
+ \rho_0(r)=\rho_*d(s),\qquad H_0(r)=\rho^{-1}(\rho_0(r)),\qquad
+ m_0(r)=4\pi\int_0^r y^2\rho_0(y)\dd y .
+\]
+Take $H_0=0$ in vacuum. The kinetic initial datum is $f_{H_0(r)}$ in the orthonormal frame normal to the slice. The fluid has rest-frame energy density $\rho_0$, pressure $p(H_0)$ and normal four-velocity. Both solve the constraints with vanishing second fundamental form and
+\begin{equation}\label{metric0}
+ h=\frac{\dd r^2}{1-\cC_\delta(r)}+r^2\dd\omega^2,\qquad
+ \cC_\delta(r)=\frac{2m_0(r)}r=(1-\delta^2)B(s) .
+\end{equation}
+Indeed, the momentum density vanishes and the Hamiltonian constraint reduces to $m_0'=4\pi r^2\rho_0$. The metric has a regular centre and a Schwarzschild end. The future expansions of a round sphere have opposite signs, $\pm2\sqrt{1-\cC_\delta}/r$. Time symmetry excludes any strictly trapped surface in the slice. A closed minimal surface is also impossible by tangency to a mean-convex coordinate sphere at its largest radius.
+
+\subt{An explicit nonincreasing shape.}Let $b(s)=4/s-3$. Choose a smooth nonincreasing switch $g$ equal to one for $s\leq1/2$ and zero for $s\geq3/5$, and set
+\[
+ c_0=\frac{\int_0^{3/5}s^2g(s)b(s)\dd s}{\int_0^{3/5}s^2g(s)\dd s},\qquad
+ d(s)=j(s)^5\{g(s)c_0+[1-g(s)]b(s)\} .
+\]
+Use another such switch $j$, decreasing from one to zero between $1.16$ and $1.25$. We define $d(0)=c_0$. Since $g$ decreases, $c_0$ is at least the $s^2$-weighted mean of $b$ on $[0,3/5]$, namely $7$. This exceeds $b(1/2)=5$, so the shape decreases across the transition. The signed difference $s^2 g(s)(c_0-b(s))$ changes sign once from negative to positive and has zero integral. Thus the inner replacement never increases the cumulative mass. On $[3/5,1.16]$,
+\begin{equation}\label{exact}
+   d(s)=4/s-3,\qquad B(s)=2s-s^2,\qquad
+   r(x)=r_\delta+\delta R_*\sinh(x/R_*).
+\end{equation}
+Here $\dd x=\dd r/\sqrt{1-\cC_\delta}$ and $x=0$ at $r_\delta$. Up to $1.25$ the outer taper can only decrease $B$ relative to $2s-s^2$. Further out $B$ decays as $1/s$. This proves \eqref{shape}.
+
+\subt{The cost of high compactness.}Put $\beta=\sqrt{-B''(1)/2}/R_*$. On any small fixed two-sided interval in $s$ about one, the proper length grows as $2\beta^{-1}\log(1/\delta)+O(1)$. This follows by comparison with the integral of $(\delta^2+\beta^2(r-r_\delta)^2)^{-1/2}$ using Taylor's formula. The Arnowitt--Deser--Misner (ADM) mass stays bounded while the proper integral of energy diverges. This is a strong-field construction.
+
+\subt{Dilation of a prescribed shape.}If a density $\widehat\rho$ has its unique nondegenerate compactness maximum $\widehat C$ at $\widehat r$, then $\rho_0(r)=\widehat\rho(r/\alpha)$ rescales the maximum to $\alpha^2\widehat C$. At the old maximum, $8\pi\widehat r^2\widehat\rho(\widehat r)=\widehat C$. Taking $\alpha^2=(1-\delta^2)/\widehat C$ gives exactly the normalization above whenever the shape meets our regularity assumptions. This operation changes the total mass by $\alpha^3$.
+
+\sect{Two evolution equations with the same initial stress}\label{sec:system}
+In the radial quotient use conformal coordinates
+\begin{equation}\label{conf}
+ g=e^{2\lambda}(-\dd t^2+\dd x^2)+R^2\dd\omega^2,\qquad
+ R(0,x)=r(x),\quad R_t(0,x)=\lambda(0,x)=\lambda_t(0,x)=0.
+\end{equation}
+The null coordinates $x\pm t$ are fixed by their initial values. Write $\cE,P_r,P_T$ for the normal-frame energy, radial pressure and either tangential pressure. The radial trace and angular Einstein equations give
+\begin{align}
+ R_{tt}-R_{xx}&=F=-\frac{e^{2\lambda}+R_t^2-R_x^2}{R}
+                  +4\pi R e^{2\lambda}(\cE-P_r),\label{wave}\\
+ \lambda_{tt}-\lambda_{xx}&=-F/R-8\pi e^{2\lambda}P_T .\label{wave2}
+\end{align}
+For example, writing $h_2$ for the quotient metric, its trace equation is
+$2\Box_{h_2} R/R-2(1-|\nabla R|_{h_2}^2)/R^2=8\pi(P_r-\cE)$.
+The two null constraints propagate by the contracted Bianchi identity and stress conservation. In fact the residual $Z=G-8\pi T$ has only $Z_{uu},Z_{vv}$ in null coordinates $u=t-x$, $v=t+x$. Its divergence gives $\partial_v(R^2 Z_{uu})=\partial_u(R^2 Z_{vv})=0$. This formulation, equivalent to the double-null system in \cite{DR}, is regular when $R_x$ is small.
+\begin{equation}\label{theta}
+ \theta_\pm=\frac{2e^{-\lambda}}R L_\pm,\quad
+ L_\pm=R_t\pm R_x,\qquad
+ 1-\frac{2m}{R}=-e^{-2\lambda}L_+L_- .
+\end{equation}
+
+\subt{Einstein--Vlasov.}Let $z$ denote radial orthonormal momentum, $L\geq0$ squared angular momentum, and $E=\sqrt{1+z^2+L/R^2}$. The massive geodesic transport operator is
+\begin{equation}\label{transport}
+ \mathcal T=\dt+\frac zE\dx+
+ \left(-\lambda_t z-\lambda_x E+\frac{L R_x}{E R^3}\right)\partial_z .
+\end{equation}
+Transport the scalar $Y$ by $\mathcal TY=0$, with $Y(0,x,z,L)=e^{-H_0(r(x))}E(0,x,z,L)$. Set $f=\Phi(Y)$. This solves the kinetic equation along characteristics and in the distributional sense across the cutoff. The local stress is
+\begin{equation}\label{stress}
+ (\cE,P_r,P_T)=\frac K{4R^2}\int_{\mathbb R}\int_0^\infty
+      \left(E,\frac{z^2}E,\frac{L}{2R^2E}\right)\Phi(Y)\dd L\dd z .
+\end{equation}
+At $t=0$ this gives \eqref{mom}. No isotropic constraint is imposed at later times.
+
+\subt{Einstein--Euler.}Adopt the curve $p=p(\rho)$ of Section~\ref{sec:mom} as an isentropic closure. For radial rapidity $\eta$, put $v_f=\tanh\eta$, $D=\dt+v_f\dx$ and $N=v_f\dt+\dx$. Here $\cE-P_r=\rho-p$ and $P_T=p$. Stress conservation gives
+\begin{align}
+ D\eta+NH&=-\lambda_x-v_f\lambda_t,\label{euler}\\
+ DH+aN\eta&=-a\{\lambda_t+v_f\lambda_x+2(R_t+v_fR_x)/R\}.\nonumber
+\end{align}
+Initially $\eta=0$ and $H=H_0$. The dynamical closure is an additional choice. Static Tolman--Klein relations alone prescribe no transport law.
+
+\sect{Uniform local evolution through the cutoff}\label{sec:local}
+\begin{lemma}[A common time interval]\label{local}
+Fix the profile and microscopic parameters. For all sufficiently small $\delta>0$ the two Cauchy data sets admit short-time developments with a $C^2$ metric and continuous stress. The kinetic distribution is locally Lipschitz. On each fixed initial annulus $0<s_0\le s\le s_1<\infty$, including annuli meeting the vacuum boundary, the time in \eqref{conf} can be chosen independently of $\delta$. For every fixed $X>0$ there are $T_X>0$ and $C_X<\infty$, independent of sufficiently small $\delta$, such that on $|x|\le X$, $|t|\le T_X$,
+\[
+ \sum_{j+k\le6}\big\|\partial_t^j\partial_x^k
+      (R,\lambda,\cE,P_r,P_T)\big\|_\infty\le C_X
+\]
+in both models. The same interior estimate holds on fixed-width subintervals of such annuli if the initial enthalpy has a uniform positive lower bound on a fixed enlargement.
+\end{lemma}
+\begin{proof}
+\emph{The initial coordinate and the domain.}
+Enlarge the annulus slightly on both sides, staying away from the centre. Write $\gamma=r_x$. Equation~\eqref{metric0} gives
+\begin{equation}\label{reg}
+ r_x=\gamma,\qquad \gamma_x=-\tfrac12\cC_\delta'(r),\qquad (r,\gamma)(0)=(r_\delta,\delta).
+\end{equation}
+The right side and all its fixed-order derivatives are uniformly bounded there. Successive differentiation gives the corresponding bounds on $r,\gamma$, without dividing by the small quantity $\gamma$. Also $\sqrt{H_0}$ is a smooth function of $d^{1/5}$ near vacuum by Section~\ref{sec:mom}. All initial norms below are therefore bounded independently of $\delta$. In particular the growing proper length of the annulus does not enter a supremum norm.
+
+Let $I$ be the enlarged proper-distance interval and let $I_t$ be obtained by removing a length $|t|$ at each end. Because $0<r_x\le1$ and $r_\delta$ stays bounded below, the original annulus has a fixed positive distance from the ends of $I$. We will work on $I_t$, first for $t\ge0$. Every backward characteristic remains over the corresponding earlier intervals, since its speed in $x$ has modulus at most one.
+
+For $g=R,\lambda$ use the unknowns $g,p_{g,+},p_{g,-}$ with initial values $g(0),\pm g_x(0)$. Denote these six variables by $W$ and solve
+\[
+ g_t=(p_{g,+}+p_{g,-})/2,\qquad
+ (\dt\mp\dx)p_{g,\pm}=S_g,
+\]
+where $S_R=F$, $S_\lambda=-F/R-8\pi e^{2\lambda}P_T$ and the sources use the sums and differences of the $p$'s for derivatives. Subtraction gives $\dt(g_x-(p_{g,+}-p_{g,-})/2)=0$, so the derivative relations hold in the limit.
+
+\smallskip\noindent\emph{The fluid at vacuum.}
+Following the regularization principle of \cite{Rfluid}, set $\zeta=\int_0^H a(h)^{-1/2}\dd h$, $c_s=\sqrt a$. The expansion at zero gives $\zeta=\sqrt{10H}(1+O(H))$. As functions of $\zeta\ge0$, $c_s,\rho,p$ admit smooth extensions through zero, with $c_s=\zeta/5+O(\zeta^3)$. Indeed $H$ is analytic in $\zeta^2$ there and the factors $H^{5/2},H^{7/2}$ extend using the corresponding odd powers of $\zeta$. Put
+\[
+ B_1=-\lambda_x-v_f\lambda_t,\qquad
+ B_2=-\lambda_t-v_f\lambda_x-2(R_t+v_fR_x)/R .
+\]
+Then \eqref{euler} is equivalent for $H>0$ to
+\[
+ \left(\dt+\frac{v_f\pm c_s}{1\pm v_fc_s}\dx\right)(\eta\pm\zeta)
+       =\frac{B_1\pm c_s B_2}{1\pm v_fc_s}.
+\]
+The right sides and speeds are smooth on a fixed neighbourhood of the initial range with $|v_f|,|c_s|<1$ and $R$ bounded below. These diagonal equations remain regular when the speeds coincide. The solution satisfies $D\zeta=c_s(B_2-N\eta)$, with $c_s/\zeta$ bounded near zero. The scalar equation along $D$ preserves nonnegativity and transports the zero set. Thus the extension produces a fluid with the prescribed law wherever matter is present. The velocity in vacuum is auxiliary.
+
+\smallskip\noindent\emph{The kinetic moments at vacuum.}
+Take a fixed box $\mathcal P=[-Z,Z]\times[0,L_0]$ in $(z,L)$ large enough to leave a uniform gap between the initial support and the three outer faces. The face $L=0$ is invariant. One may cut off the momentum equation for $\dot z$ smoothly near $|z|=Z$ since $L$ is constant and $|\dot z|\le C(1+|z|)$ on the admissible range of $W$. Decreasing the time keeps the transported support inside the unmodified region. Initially, throughout the box,
+\[
+  Y_L=\frac{e^{-H_0}}{2r^2E}\ge 2b_0>0 .
+\]
+Use the spatial $C^{1,1}$ norm (suprema of the function and gradient plus the Lipschitz seminorm of the gradient), including $(z,L)$ for $Y$. Restrict to a ball of radius $M$ with $Y_L\ge b_0$. For fixed $t,z$, let $A_x=\{L\in[0,L_0]:Y(t,x,z,L)<1\}$. Monotonicity gives
+\[
+ |A_x\mathbin{\triangle} A_{x'}|
+ \le b_0^{-1}\|Y(t,x,z,\cdot)-Y(t,x',z,\cdot)\|_\infty
+ \le (M/b_0)|x-x'|.
+\]
+This holds also when one interval is empty. In a moment $\int W_0\Phi(Y)\dd L\dd z$ from \eqref{stress}, $W_0$ is a smooth weight on the box. Differentiation in $x$ is justified by dominated convergence, since the level $Y=1$ has measure zero and $\Phi$ is Lipschitz. The integrand of the derivative on $A_x$ is
+$(W_0)_x\Phi(Y)+W_0\Phi'_{\rm in}(Y)Y_x$, with $\Phi_{\rm in}$ the smooth formula from the left. On $A_x\cap A_{x'}$ its difference is at most $C_M|x-x'|$, and on the symmetric difference it is bounded by $C_M$. Thus the moments have spatial $C^{1,1}$ norm at most $C_M$ even at the last particles. In the sup norm their differences are bounded by $C_M(\|\Delta R\|_\infty+\|\Delta Y\|_\infty)$ directly from the Lipschitz bound on $\Phi$.
+
+\smallskip\noindent\emph{A common choice of time.}
+Write $U=(W,\eta+\zeta,\eta-\zeta)$ or $U=(W,Y)$. Begin with $U^0=U_0$ constant in time. For each scalar component solve
+\[
+ (\dt+b_j[U^n]\cdot\nabla)U^{n+1}_j=S_j[U^n],
+ \qquad U^{n+1}_j(0)=(U_0)_j ,
+\]
+where $\nabla$ acts on the relevant spatial variables. The preceding bounds give $C^{1,1}$ bounds on $b_j,S_j$ on the ball and sup norm Lipschitz estimates for their differences. Use the maximum of the component norms on $I_t$ or $I_t\times\mathcal P$. If $C_0$ bounds the initial norms, integration along characteristics gives
+\[
+ \|U^{n+1}(t)\|_{1,1}\le(C_0+C_M t)e^{C_M t},\qquad
+ \|U^{n+1}(t)-U_0\|_{C^1}\le C'_M t .
+\]
+Indeed along the flow the gradient satisfies a linear equation with coefficient $-\nabla b_j$ (up to transpose) and source $\nabla S_j$. Comparing two such equations bounds the Lipschitz seminorm, since the distance between their characteristics grows by at most $e^{C_M t}$. The second estimate follows by integrating the equation at fixed spatial coordinates using the first bound.
+
+Fix $M>2(C_0+1)$ and a $C^1$ distance $\sigma>0$ from the initial data small enough to preserve all range and transversality margins. Choose $T$ below the geometric and momentum buffers so that
+\[
+ (C_0+C_MT)e^{C_MT}<M,\qquad C'_MT<\sigma,\qquad C''_MT<1/2.
+\]
+Here $C''_M$ is the constant in the following difference estimate. For $n\ge1$ put $e_n(t)=\|U^{n+1}(t)-U^n(t)\|_\infty$. Subtracting the equations and integrating along the new characteristics gives
+\[
+ e_n(t)\le C''_M\int_0^t e_{n-1}(v)\dd v .
+\]
+The extra source is $(b_j[U^{n-1}]-b_j[U^n])\cdot\nabla U^n_j$. Only the already bounded first derivative of $U^n_j$ occurs. All constants are independent of $\delta$ and the length of $I$. Taking the supremum in time gives a geometric bound with ratio at most $1/2$. Interpolation gives convergence of first spatial derivatives on smaller patches, and the equations then give convergence of the time derivatives. The spatial Lipschitz bounds on the gradients pass to the limit. The equations give spatially Lipschitz first time derivatives, hence the spatial gradients are Lipschitz in time as well, by spatial difference quotients. The sources and speeds are now Lipschitz in time, so $U$ is locally $C^{1,1}$ in all its variables. The same difference inequality proves uniqueness and dependence only on the initial data in the backward domain. The argument works in reversed time.
+
+\smallskip\noindent\emph{Constraints and higher derivatives.}
+The derivative relations for $W$ give a locally $C^{2,1}$ metric on the annulus. The Vlasov distribution is Lipschitz. Testing geodesic transport against the momentum components with the invariant mass-shell measure gives stress conservation in distributions by integration by parts. The momentum support is compact. In the fluid case conservation extends through vacuum by the smooth vanishing of the stress as a function of $\zeta$ at zero. With $D_\pm=\dt\pm\dx$, each initial null constraint reduces to
+\[
+ \left[D_\pm^2R-2(D_\pm\lambda)(D_\pm R)+4\pi R\,T(D_\pm,D_\pm)\right]_{t=0}
+ =2r_{xx}+F(0,x)+4\pi r(\rho_0+p_0)=0 ,
+\]
+using \eqref{metric0} and \eqref{wave}. The contracted Bianchi identity holds weakly at this regularity, for example by local smooth approximation of the metric in $C^2$. The transport identities of Section~\ref{sec:system} then propagate the zero residuals along both families of null lines.
+
+On $|x|\le X+2$, \eqref{reg} gives $(r,\gamma)\to(R_*,0)$ smoothly as $\delta\to0$, hence $H_0$ stays uniformly positive. Here the boundary of the momentum support can be written as a graph over the directions. Appendix~\ref{app:endpoint} gives the derivative bounds for the moments and Appendix~\ref{app:iteration} gives the higher-order iteration on a possibly shorter common interval. Uniqueness identifies the result with the solution just constructed.
+
+\smallskip\noindent\emph{The centre and the exterior.}
+The constant core has spatial curvature $k_c=8\pi\rho_0(0)/3$. Use a homogeneous metric with scale factor $b$ and initial radial distance $\chi_c$ from the centre, so $R=b\sin(\sqrt{k_c}\chi_c)/\sqrt{k_c}$. Dots in the next equations denote derivatives with respect to proper time $\tau$. The conformal chart satisfies $\dd\tau=b\dd t$ and $\lambda=\log b$. With $b(0)=1$, $\dot b(0)=0$, solve
+\[
+ \ddot b/b=-4\pi(\rho+3p)/3,\qquad \dot\rho=-3(\dot b/b)(\rho+p).
+\]
+For Euler use the given barotrope. For Vlasov the conserved momentum magnitude scaled by $b$ gives $f=f_{H_0(0)}(bu)$ in the instantaneous orthonormal frame. Differentiating its rescaled integrals gives the same energy identity. The Friedmann constraint $\dot b^2+k_c=8\pi b^2\rho/3$ holds initially and is preserved. These regular ordinary differential equations have a common positive existence time for the fixed central state.
+
+Far outside the support use the time-symmetric Schwarzschild development. The total masses are bounded, so the exterior overlap can be placed uniformly away from the Schwarzschild radius. Choose the inner overlap strictly inside the constant core and the outer one in vacuum, each with a fixed proper-distance buffer. Label the null rays by the initial proper distance, using reflection at the regular centre. In the vacuum overlap evolve $D\eta=-\lambda_x-v_f\lambda_t$ with zero initial rapidity for the auxiliary fluid velocity. For Vlasov transport $Y(0)=E(0)\ge1$ there, so $f$ stays zero. Uniqueness on the shrinking overlaps identifies the solutions, and reducing the common time once more leaves no gap between the patches.
+\end{proof}
+
+\sect{The outgoing expansion changes sign}\label{sec:time}
+The choice of initial proper distance is essential for estimating the delay. At $t=0$, equations \eqref{wave} and \eqref{reg} yield
+\begin{equation}\label{accel}
+ R_{tt}(0,x)=-\frac{m_0(r)}{r^2}-4\pi r\,p_0(r)=:-A_\delta(x),
+ \qquad p_0(r)=p(H_0(r)).
+\end{equation}
+Indeed, $r_{xx}=m_0/r^2-4\pi r\rho_0$ and $1-r_x^2=2m_0/r$. At the distinguished sphere,
+\begin{equation}\label{A}
+ A_\delta(0)=\sqrt{1-\delta^2}\,A,\qquad A=\frac{1+w}{2R_*},\qquad
+ A_\delta'(0)=O(\delta).
+\end{equation}
+The derivative estimate follows by multiplying the bounded areal derivative by $r_x(0)=\delta$. Formula \eqref{accel} describes the chosen geometrical coordinates. A fluid element may have additional acceleration due to pressure gradients.
+
+\subt{Time symmetry.}For Euler, time reversal changes the sign of $\eta$. For Vlasov it changes $z$ to $-z$. Uniqueness and the initial isotropy imply that $R,\lambda$ are even in $t$ in both systems. Put $J_i(x)=\partial_t^4 R_i(0,x)$. Lemma~\ref{local} and the bounds in Appendix~\ref{app:jets} give
+\begin{align}
+ L_{+,i}(t,x)
+  &=\gamma(x)-A_\delta(x)t-\tfrac12 A_\delta'(x)t^2
+       +\tfrac16 J_i(x)t^3+O(t^4),\label{Lexp}\\
+ L_{-,i}(t,x)
+  &=-\gamma(x)-A_\delta(x)t+\tfrac12 A_\delta'(x)t^2
+       +\tfrac16 J_i(x)t^3+O(t^4).\nonumber
+\end{align}
+At $x=0$ and $t=O(\delta)$ the outgoing expression is $\delta-At+O(\delta^3)$ with derivative $-A+O(\delta^2)$. It is positive initially and negative at $t=2\delta/A$ for small $\delta$. Its first zero $t_i$ is unique on this interval and satisfies
+\[
+ t_i=\frac{\delta}{A}+O(\delta^3),\quad
+ L_{-,i}(t_i,0)=-2\delta+O(\delta^3),\quad
+ \tau_i=\int_0^{t_i}e^{\lambda_i(t,0)}\dd t=t_i+O(\delta^3).
+\]
+The two expansions are strictly negative just after the crossing. This proves \eqref{leading} and the trapping assertion. The radius at crossing also satisfies
+\begin{equation}\label{loss}
+  \frac{r_\delta-R_i(t_i,0)}{R_*}
+     =\frac{\delta^2}{1+w}+O(\delta^4).
+\end{equation}
+In particular the crossing occurs at positive radius with regular stress.
+
+\subt{A time-dependent compactness law.}For bounded $\sigma$ set $\tau=R_*\delta\sigma$. Multiplying the expansions in \eqref{Lexp} and using \eqref{theta} gives, along this observer,
+\begin{equation}\label{cprofile}
+ \boxed{\quad \frac{2m}{R}(\tau,0)
+ =1+\delta^2\left[\frac{(1+w)^2}{4}\sigma^2-1\right]+O(\delta^4).\quad}
+\end{equation}
+For each fixed $\sigma>2/(1+w)$ the sphere is future trapped for every sufficiently small $\delta$. This uses the sign of $R_t$ as well as the size of the compactness.
+
+\sect{Why the kinetic crossing occurs later}\label{sec:compare}
+On bounded $x$-intervals the initial data converge with their spatial derivatives to the spatially homogeneous product geometry $\dd x^2+R_*^2\dd\omega^2$, with $\rho_*=(8\pi R_*^2)^{-1}$. This limit is local. For the time derivatives at zero one can simply insert the limiting data into the differentiated evolution equations. Lemma~\ref{local} justifies the uniform Taylor remainder. In particular \eqref{wave}--\eqref{wave2} give the following initial accelerations of the radial and tangential length factors $b_1=e^\lambda$, $b_2=b_3=R/R_*$ at rest, namely
+\[
+ h_1=b_1''(0)=\frac{1-w}{2R_*^2},\qquad
+ h_2=h_3=-\frac{1+w}{2R_*^2},\qquad
+ h_\Sigma=\sum_j h_j=-\frac{1+3w}{2R_*^2}.
+\]
+Initially $b_j=1$, $b_j'=0$, so second derivatives in conformal and proper time agree. Both energy densities have $\cE''(0)=-(\rho_*+p_*)h_\Sigma$. In the homogeneous fluid this follows by stress conservation. In the kinetic case it follows directly from the integral below. The fluid has
+\begin{equation}\label{pE}
+ P_{r,\E}''(0)=\frac{\rho_*}{2R_*^2}a(1+w)(1+3w).
+\end{equation}
+
+\subt{Collisionless radial pressure.}
+For initial orthonormal momentum $k=(k_1,k_2,k_3)$, write $\dd\nu=K f_{H_*}(|k|)\dd^3 k/(4\pi)$. In the product metric, radial covariant momentum and squared angular momentum are conserved. With $V_b=b_1 b_2 b_3$ and $E_b=(1+\sum_j k_j^2/b_j^2)^{1/2}$ this gives
+\[
+ \cE_\V=V_b^{-1}\int E_b\dd\nu,\qquad
+ P_{r,\V}=V_b^{-1}\int \frac{k_1^2}{b_1^2 E_b}\dd\nu .
+\]
+By initial isotropy, $\int k_1^4/E_1^3\dd\nu=3\rho_*q$ and
+$\int k_1^2 k_2^2/E_1^3\dd\nu=\rho_*q$, where $E_1=\sqrt{1+|k|^2}$. These use the spherical averages $1/5$ and $1/15$. Differentiation gives
+\begin{align}
+ P_{r,\V}''(0)&=-(h_\Sigma+2h_1)p_*+(3h_1+2h_2)\rho_*q\nonumber\\
+ &=\frac{\rho_*}{2R_*^2}(5w-1)(w-q).\label{pV}
+\end{align}
+In particular, at $w<1/5$ the initial second derivative of radial kinetic pressure in this limit is negative even as the energy density increases.
+
+\subt{The delay.}For each $\delta$ the two metrics and their second time derivatives agree at $t=0$ as functions of $x$. Differentiating \eqref{wave} twice, all geometric terms cancel in the difference, including $\partial_x^2R_{tt}$. In the limit the energy derivatives cancel as well. Hence, uniformly for bounded $x$,
+\begin{equation}\label{jump}
+ J_\V-J_\E\longrightarrow
+ -4\pi R_*\left(P_{r,\V}''-P_{r,\E}''\right)=\frac{\cD}{4R_*^3}.
+\end{equation}
+Subtract \eqref{Lexp} at $t=t_\E,x=0$ and divide by the negative outgoing derivative with its sign reversed. This gives
+$t_\V-t_\E=\cD\,\delta^3/(24R_*^3 A^4)+o(\delta^3)$.
+Since $\lambda_\V-\lambda_\E=O(t^4)$ at equal times, the same difference holds for proper times to this order. Lemma~\ref{slope} proves the strict sign. Theorem~\ref{pathsThm} below supplies the fifth-order remainder and completes the proof of Theorem~\ref{main}.
+
+\sect{Time and radius at the marginal sphere}\label{paths}
+Which radius should be compared when the two clocks disagree? The conformal chart gives a one-parameter family of prescriptions using only the initial slice and its radial null rays. For $0\le\xi\le1$ let $t_i(\xi)$ be the first zero of $L_{+,i}$ on $x=\xi t$ and let $s_i(\xi)=R_i(t_i(\xi),\xi t_i(\xi))$. We write $\Delta$ for Vlasov minus Euler. In particular, $\Delta s$ compares two distinct marginal events. The path $\xi=0$ is the marked observer, while $\xi=1$ is the outgoing light ray from the initial maximum. Set
+\[
+ c_{\rm d}=\frac{2\cD}{3(1+w)^4}.
+\]
+\begin{theorem}[A unique path of equal marginal radii]\label{pathsThm}
+For the data of Sections~\ref{sec:mom} and~\ref{sec:data}, the crossings exist for small $\delta$ and
+\begin{align}
+ t_i(\xi)/R_* &= 2\delta/(1+w)+O(\delta^3),&
+ \Delta t(\xi)/R_* &= c_{\rm d}\delta^3+O(\delta^5), \label{timings}\\
+ (s_i(\xi)-r_\delta)/R_* &=\frac{2\xi-1}{1+w}\delta^2+O(\delta^4),\label{radii}\\
+ \Delta s(\xi)/R_* &= (\xi-\tfrac34)c_{\rm d}\delta^4+O(\delta^6).\label{radiusgap}
+\end{align}
+The errors are uniform in $C^1([0,1])$. Exactly one $\xi_\delta$ gives equal radii and $\xi_\delta=3/4+O(\delta^2)$. In particular the kinetic marginal radius is smaller on the marked observer and larger on the outgoing ray.
+
+For $0\le\xi<1$, the proper-time difference divided by $R_*\sqrt{1-\xi^2}$ equals $c_{\rm d}\delta^3+O(\delta^5)$. On the outgoing ray the affine-parameter difference divided by $R_*$ obeys the same law, with $\dd t/\dd\lambda_{\rm aff}=1$ initially.
+\end{theorem}
+
+\begin{proof}
+Use $R_*=1$ until the last step. Write
+\[
+ A=(1+w)/2,\qquad
+ G=\tfrac12(1-w-a d'(1)),\quad \beta^2=-B''(1)/2,\qquad
+ J_i^0=\lim_{\delta\downarrow0}J_i(0).
+\]
+Thus $A_\delta'(0)=-G\delta$ by \eqref{accel}. Here and below a prime on $A_\delta$ denotes an $x$ derivative. On each fixed bounded rectangle in $(u,y)$ we claim that
+\begin{align}
+ R_i(\delta u,\delta y)&=r_\delta+\delta^2 f(u,y)+\delta^4 g_i(u,y)+O_{C^3}(\delta^6),\label{joint}\\
+ f(u,y)&=y-Au^2/2,\nonumber\\
+ g_i(u,y)&=\frac{\beta^2y^3}{6}+
+               \frac12\left(\frac A2+Gy\right)u^2+\frac{J_i^0}{24}u^4.\nonumber
+\end{align}
+Only the \emph{initial derivatives} need smooth dependence on $\delta$. Indeed, extend \eqref{reg} locally to signed $\delta$ using $r_x(0)=\delta$ and the even value $r_\delta$. Then $r_{-\delta}(x)=r_{\delta}(-x)$, where the subscript in this identity denotes the family of initial functions. The recursion obtained by differentiating the equations at $t=0$ is smooth in this parameter. For the kinetic moments, use the fixed integration domain in Appendix~\ref{app:taylor}. Reflection of $x$ also reverses $z$ and $\eta$, hence
+\[
+ \partial_t^j\partial_x^k R_{i,-\delta}(0,0)=
+ (-1)^k\partial_t^j\partial_x^k R_{i,\delta}(0,0).
+\]
+The odd $j$ derivatives vanish by time symmetry. This is an identity of the recursively computed coefficients and requires no negative-$\delta$ global solution.
+
+Expand first in $(t,x)$ through total degree five. For each scaled derivative of order $l\le3$, Taylor's formula applied directly to the derivative through degree $5-l$ bounds the remainder by $C\delta^l\delta^{6-l}$, by Lemma~\ref{local}. Expanding the coefficients in $\delta$ leaves only even total degrees. At $\delta=0$ all positive spatial derivatives of the initial metric and its time derivatives vanish by homogeneity. The remaining terms follow from $r_{xx}(0)=0$, $r_{xxx}(0)=\beta^2\delta$, \eqref{A} and $A_\delta'(0)=-G\delta$. This proves \eqref{joint}.
+
+Put $P_i=(\partial_u+\partial_y)g_i$. It follows that
+\begin{equation}\label{rootnormal}
+ \delta^{-1}L_{+,i}(\delta u,\delta y)
+ =1-Au+\delta^2P_i(u,y)+O_{C^2}(\delta^4).
+\end{equation}
+Along $y=\xi u$ the left hand side has $u$ derivative $-A+O(\delta^2)$ and changes sign before $2/A$. The other null factor divided by $\delta$ is $-1-Au+O(\delta^2)$. With $u_0=1/A$, the simple root satisfies
+\[
+ u_i(\xi)=t_i(\xi)/\delta=u_0+\delta^2 P_i(u_0,\xi u_0)/A+O_{C^1}(\delta^4).
+\]
+Indeed the derivative of the root is $O(\delta^2)$ by implicit differentiation of \eqref{rootnormal}, so substituting $u_0$ in the correction costs $O_{C^1}(\delta^4)$ after multiplication by $\delta^2$. By \eqref{jump}, $\Delta J^0=\cD/4$, so $\Delta P(u_0,\xi u_0)/A=c_{\rm d}$. This proves \eqref{timings}.
+
+In \eqref{joint} the leading displacement is $\delta^2 f(u_0,\xi u_0)$. At order four we have
+\[
+ \delta^{-4}\Delta s(\xi)
+ =\underbrace{(\xi-Au_0)c_{\rm d}}_{\text{change of crossing time}}
+  +\underbrace{\Delta J^0 u_0^4/24}_{\text{change at equal coordinates}}
+  +O_{C^1}(\delta^2)
+ =(\xi-\tfrac34)c_{\rm d}+O_{C^1}(\delta^2).
+\]
+Thus $\partial_\xi\Delta s>0$ for small $\delta$, and the endpoint signs are opposite. The remainder estimate gives the stated location of the zero.
+
+For the last claims integrate $e^{\lambda_i}$ along a timelike path after removing its constant factor $\sqrt{1-\xi^2}$. The radial null geodesic equation gives $\dd\lambda_{\rm aff}=e^{2\lambda_i(t,t)}\dd t$ on the outward ray. The integrands are $1+O(t^2)$ and differ by $O(t^4)$ on the common time interval, since the initial second time derivatives of $\lambda_i$ agree. Integrating up to the earlier crossing and then over the $O(\delta^3)$ gap gives an error $O(\delta^5)$. Multiplication by $R_*$ restores units.
+\end{proof}
+
+\subt{Two different signs.}The common displacement from the starting sphere changes sign to leading order at $\xi=1/2$. The comparison between matter models changes sign near $3/4$. The first formula is a balance between contraction and outward displacement. In the second, the positive contribution $c_{\rm d}/4$ at equal coordinates competes with the shift in the time of measurement. Neither comparison orders the event horizons.
+
+\sect{The first marginal sphere on the chosen slices}\label{sec:first}
+Let $T_i$ be the earliest nonnegative conformal time at which a symmetry sphere is marginal in the common short-time development of Lemma~\ref{local}, and $x_i$ its location. We measure the time of this slice on the marked worldline by $\widehat\tau_i=\int_0^{T_i}e^{\lambda_i(t,0)}\dd t$. The choice of slices is part of the statement.
+\begin{prop}[A common inward shift]\label{first}
+Use $\bar A=(1+w)/2$, $\bar\beta^2=-B''(1)/2$ and $G$ as above. Under \eqref{shape} the first sphere is unique for each model, and
+\begin{align}
+ x_i/R_*&=-\frac{G}{\bar A\bar\beta^2}\delta+O(\delta^3),\\
+ (\widehat\tau_i-\tau_i)/R_*&=-\frac{G^2}{2\bar A^3\bar\beta^2}\delta^3+O(\delta^5),&
+ (\widehat\tau_\V-\widehat\tau_\E)/R_*&=c_{\rm d}\delta^3+O(\delta^5).
+\end{align}
+In particular the first sphere lies strictly inside the marked worldline in this chart.
+\end{prop}
+\begin{proof}
+Take $R_*=1$ so $\bar A=A$ and $\bar\beta=\beta$. Up to time $C\delta$ with $C>2/A$, the homogeneous central patch stays untrapped by regularity and its explicit scale factor, and the distant Schwarzschild end stays in $R>2M$. On the intervening annulus Lemma~\ref{local} gives $L_\pm=\pm\gamma(x)+O(\delta)$. At any possible zero, $\gamma=O(\delta)$, so $|r-r_\delta|=O(\delta)$ by \eqref{shape}. Since $\gamma\ge\delta$, integration of $\dd x=\dd r/\gamma$ places all such points in a fixed bounded $x$-interval.
+
+There the first variation of \eqref{reg} solves $v''=\beta^2v$, $v(0)=0$, $v'(0)=1$. Thus $\gamma=\delta\cosh(\beta x)+O_{C^2}(\delta^2)$ and $A_\delta=A+O_{C^2}(\delta)$. The ingoing factor stays negative. Enlarging the fixed multiple of $\delta$ for the root calculation if necessary, the outgoing root graph $t=h_i(x)$ obeys
+\[
+ h_i(x)=\delta\cosh(\beta x)/A+O_{C^2}(\delta^2).
+\]
+This follows by implicit differentiation as detailed in Appendix~\ref{app:taylor}. Strict convexity gives a unique interior minimum with $x_i=O(\delta)$.
+
+On this smaller scale \eqref{rootnormal} gives
+\[
+ h_i(\delta y)/\delta=u_0+\frac{\delta^2}{A}
+ \left(\tfrac12\beta^2y^2+G u_0 y+\tfrac A2 u_0+
+              \tfrac G2u_0^2+J_i^0 u_0^3/6\right)+O_{C^1}(\delta^4).
+\]
+Minimizing this quadratic with the derivative error shown proves the location and yields
+$T_i-h_i(0)=-G^2\delta^3/(2A^3\beta^2)+O(\delta^5)$. The lapse is $1+O(\delta^2)$ over that interval. Subtract the two proper-time identities and use Theorem~\ref{pathsThm}. Finally $B''(1)=2+d'(1)<0$, so $G>0$.
+\end{proof}
+\subt{Physical units.}For physical energy density $\epsilon_*$, one has $R_*=c^2/\sqrt{8\pi G\epsilon_*}$, $w=P_*/\epsilon_*$ and $\delta^2=1-\max_r 2Gm_0(r)/(rc^2)$ with $m_0$ in mass units. In seconds the leading time is $2R_*\delta/[c(1+w)]$, and $R_*/c$ multiplies the dimensionless delay. The remainder depends on the chosen shape and microscopic parameters.
+
+\sect{Dependence of the sign on the occupation law}\label{sec:counter}
+The strict slope inequality for RAR is needed only for the sign and lower bound of the delay. A decreasing isotropic occupation by itself leaves room for the opposite ordering, even if the fluid pressure is always obtained by eliminating the enthalpy in the same moment family.
+
+\begin{prop}[Reversal for a two-scale occupation]\label{reverse}
+There exist continuous, strictly decreasing occupations on $[0,1]$, smooth up to $1$ from the left, taking values in $[0,1]$ and vanishing linearly at $1$, for which the associated barotrope has $0<a<1/3$ at every positive state and $\cD<0$ at some positive state. The Vlasov crossing then precedes the Euler crossing for small $\delta$.
+\end{prop}
+\begin{proof}
+Start with the RAR law $\Phi$ and choose $H_*$ so large that $w_*>1/5$. Indeed $w\to1/3$ by the change of variables $y=e^{-H}e(u)$ in \eqref{mom} and dominated convergence. Write $y_*=e^{-H_*}$ and choose a smooth nonincreasing $\theta$ equal to one on $(-\infty,1]$ and zero on $[2,\infty)$. For a fixed small parameter $\nu>0$ use
+\[
+ \Phi_\nu(y)=\frac{\Phi(y)+\nu^{-1}\theta((y/y_*-1)/\nu)}
+                         {1+\nu^{-1}}, \qquad y_*(1+2\nu)<1 .
+\]
+Extend by zero for $y\ge1$. The constant denominator cancels in $w,a,q$. At $H_*$ the extra term in the numerator is supported on $u=O(\sqrt\nu)$ and is $\nu^{-1}$ for $e(u)\le1+\nu$. Its contributions to the integrals $A,B,C$ of Lemma~\ref{slope} are respectively $O(\nu^{3/2})$, $O(\nu^{1/2})$ and comparable to $\nu^{-1/2}$. Its contribution to the fourth moment numerator is $O(\nu^{5/2})$. Thus $w_\nu\to w_*$, $q_\nu\to q_*$, whereas $a_\nu\to0$ by the integral formula for the slope. For each fixed $\nu$, that same formula gives $0<a_\nu<1/3$ at every positive state. Consequently
+\[
+ \cD_\nu\longrightarrow -(5w_*-1)(w_*-q_*)<0 .
+\]
+Fix such a $\nu$ before taking $\delta$ small and use the scale $R_*$ of the modified state. Near the upper cutoff the law is a constant multiple of the RAR law, so the vacuum regularization is unchanged. The interior formulas, local construction and calculation through \eqref{jump} use no lower bound $a>w$. They give the same signed coefficient in \eqref{delay}, now negative.
+\end{proof}
+\sect{Smooth kinetic data and the final Bondi mass}\label{smooth}
+The sharp cutoff is only Lipschitz on phase space. To connect the local calculation to the smooth Einstein--Vlasov continuation theory, we smooth the initial data while preserving the moments in the comparison. We identify initial data by equal areal radii and orthonormal momenta.
+
+\begin{theorem}[Three matched moments and a mass bound]\label{smoothth}
+For each fixed shape in \eqref{shape} there are constants $\varepsilon_0,\delta_0,\eta>0$. For $0<\varepsilon<\varepsilon_0$ and $0<\delta<\delta_0$ there exist smooth isotropic, compactly supported, initially untrapped kinetic data $f_{0,\varepsilon}$ with zero extrinsic curvature and
+$\|f_{0,\varepsilon}-f_0\|_\infty\le C\varepsilon$. They have the same initial $\rho,p,\rho q$ and the same metric as the sharp data on $0\le r\le (1+2\eta)r_\delta$. The conclusions of Theorem~\ref{pathsThm} hold uniformly for their evolution compared with the original Euler fluid, with the same $c_{\rm d}$.
+
+Their maximal Einstein--Vlasov developments have a black hole and complete future null infinity in the sense of \cite{D,DR}. If $M_f$ denotes the final Bondi mass, the ray from the initial maximum gives
+\begin{equation}\label{bondi}
+ 2M_f/R_*\ \ge\ s_{\V,\varepsilon}(1)/R_*
+ \ \ge\ 1+\frac{1-w}{2(1+w)}\delta^2-C\delta^4 .
+\end{equation}
+An outgoing ray starting farther out gives the additional bound
+\begin{equation}\label{collar}
+ 2M_f/R_*\ \ge\ (1+\eta)\sqrt{1-\delta^2}.
+\end{equation}
+Here $\eta$ may depend on the profile and microscopic parameters.
+\end{theorem}
+
+\begin{proof}
+\emph{Restoring the moments.}
+Choose $0<h_-<h_+$ and $\eta_0>0$ such that $H_0\ge h_+$ on $s=r/r_\delta\le1+2\eta_0$, independently of $\delta$. Write $\Phi_\varepsilon(y)=\Phi(y)\psi((1-y)/\varepsilon)$, where $\psi$ is smooth, nondecreasing, zero up to $1$ and one from $2$ onwards. For any isotropic occupation $F$ let
+\[
+ {\cal M}(F)=K\int_0^\infty F(u)e(u)u^2
+       (1,v^2/3,v^4/15)^{\mathsf T}\dd u,\qquad v=u/e(u).
+\]
+Choose nonzero nonnegative smooth bumps $b_1,b_2,b_3$ supported in three disjoint, strictly ordered compact intervals in $(0,u_m(h_-))$. The matrix $M$ with columns $\mathcal M(b_j)$ is invertible. Multilinearity writes its determinant as an integral of a positive multiple of the Vandermonde product $\prod_{j<k}(v_k^2-v_j^2)$ against positive weights.
+
+Write $F_{\varepsilon,H}(u)=\Phi_\varepsilon(e^{-H}e(u))$, and let $d_\varepsilon(H)=\mathcal M(f_H-F_{\varepsilon,H})$. For $h_-\le H\le\max H_0$ all fixed $H$ derivatives of this deficit are $O(\varepsilon^2)$. In the variable $y=e^{-H}e(u)$ the difference is supported on $[1-2\varepsilon,1]$, has height $O(\varepsilon)$ and multiplies smooth weights away from $u=0$. Choose a smooth $0\le\chi_0\le1$, equal to zero for $H\le h_-$ and to one for $H\ge h_+$. Prescribe
+\begin{equation}\label{match}
+ f_{0,\varepsilon}=F_{\varepsilon,H_0}+
+   \chi_0(H_0)\sum_{j=1}^3 (M^{-1}d_\varepsilon(H_0))_j b_j .
+\end{equation}
+Extend the correction by zero below $h_-$. On its supports the underlying occupation stays uniformly inside $(0,1)$, so the signed corrections preserve these bounds for small $\varepsilon$. Elsewhere the occupation lies in $[0,1]$. It is smooth through zero momentum, the centre and the vacuum boundary. Its moment vector differs from the original by $-(1-\chi_0)d_\varepsilon$. In particular the density cannot increase. Recomputing the enclosed mass and the radial metric from the new density preserves the compactness gap globally and leaves the metric unchanged through $s=1+2\eta_0$.
+
+\emph{Uniform estimates through the vacuum edge.}
+Transport the correction in \eqref{match} as an additional scalar by \eqref{transport}. Its initial derivatives of each fixed order in areal radius and orthonormal momenta are $O(\varepsilon^2)$. On every fixed bounded range of positive $y$,
+\[
+ \|\Phi_\varepsilon'\|_\infty+\int|\Phi_\varepsilon''(y)|\dd y\le C .
+\]
+Indeed $\Phi=O(\varepsilon)$ in the transition layer of width $\varepsilon$, where the second derivative is $O(\varepsilon^{-1})$. The initial density and its first areal derivative are uniformly bounded by the first-derivative estimate and the fixed momentum support. Thus $m_{0,\varepsilon}'=4\pi r^2\rho_{0,\varepsilon}$ gives uniform bounds through two derivatives of $\cC_{\delta,\varepsilon}=2m_{0,\varepsilon}/r$ on the enlarged annulus. Applying \eqref{reg} with this compactness gives the initial $C^{1,1}$ bounds on $W$ and $Y$, still with $Y_L\ge2b_0$ after reducing $b_0$.
+
+In the differentiated moments the only new term that could grow in the second spatial derivative contains $\Phi_\varepsilon''(Y)Y_x^2$. On the ball of Lemma~\ref{local},
+\[
+ \int_0^{L_0}|\Phi_\varepsilon''(Y)|\dd L
+   \le b_0^{-1}\int|\Phi_\varepsilon''(y)|\dd y .
+\]
+This controls the spatial Lipschitz norm of the first derivative, by the chain rule almost everywhere. The sup norm difference bound uses only $\|\Phi_\varepsilon'\|_\infty$. Hence the annular construction applies for a time independent of both parameters. At the homogeneous centre change the integration variable from $u$ to $bu$ in the moment integrals. The derivatives in $b$ then fall on smooth weights on a fixed momentum ball. The exterior masses are bounded by the original masses. The centre and exterior completions therefore give a common time for the full initial slice.
+
+For each fixed pair of parameters this full development is smooth. To see this on the common interval, retain the smooth iterates of Lemma~\ref{local}. For $m\ge2$ write $N_m^n$ for the spatial $C^m$ norm of the $n$th iterate, including momenta. Assume the lower norms are bounded independently of $n$, starting with the $C^1$ bound. At fixed $\varepsilon$ derivatives of the smooth law are bounded at every fixed order. The commutator terms in Appendix~\ref{app:iteration} and the differentiated source contain the highest derivatives only linearly, so for $t\ge0$
+\[
+ N_m^{n+1}(t)\le N_m^0(0)+C_{m,\varepsilon}\int_0^t
+       \big(1+N_m^n(v)+N_m^{n+1}(v)\big)\dd v .
+\]
+Taking the maximum over iterates from zero through $N$ and applying Gronwall gives a bound independent of $N$. The same argument applies for negative times. Interpolation using order $m+1$ now gives convergence through order $m$ for each $m$. Time regularity follows from the equations. No high-order bound uniform in $\varepsilon$ at the vacuum edge is used.
+
+\emph{Uniform estimates on the positive-density region.}
+Here we do need high derivatives independent of $\varepsilon$. For any weight $W_0$ in \eqref{stress} the difference due to replacing $\Phi(Y)$ by $\Phi_\varepsilon(Y)$ at fixed $Y$ is
+\[
+ \int\left(\int_{\{Y\le q'\}} W_0\,\dd L\dd z\right)
+          \big(-\dd(\Phi_\varepsilon-\Phi)(q')\big).
+\]
+This follows by integrating the difference from $Y$ to infinity. The signed measure has total variation $O(\varepsilon)$ and is supported in $[1-2\varepsilon,1]$. Choose $\varepsilon_0$ so that every level in this interval lies in the band of Appendix~\ref{app:endpoint}. The inner integrals then have uniform order-seven spatial estimates. The additional transported scalar enters linearly under a fixed integral. Appendix~\ref{app:iteration} gives the required mixed bounds through order six on a common time interval.
+
+These bounds hold near the maximum and on fixed-width patches about all initial points $1\le s\le1+\eta_0$. Indeed the initial metric is unchanged there, and $|\gamma|\le1$ leaves a uniform proper-distance buffer inside the region of exact matching. In the initial recursion count each $\delta$ derivative as one derivative alongside $t,x$ and the momentum variables. The measure above is independent of $\delta$, and the endpoint derivative at fixed $q'$ is uniformly separated from zero. Thus the parameter bounds used in \eqref{joint} are uniform as well. In the homogeneous limit \eqref{pV} uses exactly the matched moments. This gives the same coefficients in \eqref{joint} and proves the comparison of Theorem~\ref{pathsThm}, with $a$ always taken from the original fluid law.
+
+\emph{From local trapping to mass.}
+Shorten the time to the common interval of the full smooth development and the interior estimates. The initial slice is Cauchy in the resulting open slab. Indeed $|\dd x/\dd t|\le1$ prevents escape to infinity in finite coordinate time, the angular sections are compact, and the centre is regular. An inextendible causal curve cannot end at an interior time. Thus the slab embeds in the maximal globally hyperbolic development of the full data. It contains strictly trapped spheres for small $\delta$. The data have a regular centre, one asymptotically flat Schwarzschild end and no initial trapped or antitrapped surfaces. The largest-radius comparison of Section~\ref{sec:data} excludes a closed surface with nonpositive outward mean curvature at time symmetry. The nonnegative massive distribution gives $T_{uu},T_{uv},T_{vv}\ge0$ in future null coordinates. The Schwarzschild end gives nonempty future null infinity. We use the numbering of \arx{gr-qc/0411075} and \arx{gr-qc/0403032} for \cite{DR} and \cite{D}, respectively. The extension principle for smooth Einstein--Vlasov data and the trapped-sphere criterion now give the global conclusion by \cite[Section 12]{DR} and \cite[Theorem 1]{D}.
+
+In the future part of the slab put $u=t-x$, $v=t+x$. The signs and zeros of the null derivatives are unchanged under increasing null relabellings. Follow the ingoing line $v=\mathrm{const}$ from the initial slice to the measured marginal event. At its starting point $R_u=-\gamma/2<0<R_v=\gamma/2$. Since
+\[
+ \partial_u(e^{-2\lambda}R_u)=-4\pi R e^{-2\lambda}T_{uu}\le0 ,
+\]
+the radius decreases along this segment. At the first zero of $R_v$ its radius is therefore at least the measured radius. Every preceding point on the segment has $R_v>0$ and $R_u<0$. This places the first zero in $\mathcal A'$ of \cite[Section 5.1]{D}, where $R\le2M_f$ by \cite[Lemma 2]{D}. Using \eqref{radii} at $\xi=1$ and expanding $r_\delta/R_*$ gives \eqref{bondi}.
+
+Finally take $R_*=1$ and start the outward ray at $s=1+\eta$, $0<\eta<\eta_0$. With affine parameter normalized as in Theorem~\ref{pathsThm} its initial derivative of radius is
+\[
+ \sqrt{1-(1-\delta^2)B(1+\eta)}\le C_1(\eta+\delta).
+\]
+For its tangent $k$ the null equation reads $R''=-4\pi R\,T(k,k)$, with primes denoting affine derivatives. Initially $T(k,k)=\rho_0+p_0$ is bounded below by a positive constant throughout the collar. For a ray launched at $x_0$, the ingoing line through $(t,x_0+t)$ starts at $x_0+2t$. Take the coordinate duration less than half the initial buffer width, so this whole segment stays in the common patch. The lapse is bounded above and below there. The uniform estimates just proved keep $R''\le-c_1<0$ on a common affine interval $[0,l_0]$. Choose $\eta$ and then $\delta_0$ small enough that $C_1(\eta+\delta_0)<c_1l_0$. The radius increases until the first marginal point and hence is at least $(1+\eta)r_\delta$ there. The same ingoing-line argument proves \eqref{collar}.
+\end{proof}
+
+\subt{Scope of the bounds.}For a fixed shape, \eqref{collar} is stronger for sufficiently small $\delta$. The explicit coefficient in \eqref{bondi} describes what the distinguished ray alone detects, independently of the shape. Uniform convergence of the initial occupations does not imply convergence of event horizons or completeness of null infinity for the sharp cutoff. For any exact development satisfying the full hypotheses of \cite[Theorem 1]{D}, the same ingoing-line argument gives the corresponding bound from its own marginal sphere.
+\sect{Initial collapse of a dilated TOV profile}\label{dil}
+A separate calculation gives information even for a small dilation. Take a regular, finite-radius TOV solution of the same barotrope. A hat denotes this equilibrium and $s$ here denotes its areal radius. Put
+\[
+ \widehat C=\frac{2\widehat m}s,\qquad
+ \widehat A=\frac{\widehat m}{s^2}+4\pi s\widehat p,\qquad
+ \widehat H'=-\frac{\widehat A}{1-\widehat C}.
+\]
+Prescribe $H_0(r)=\widehat H(r/\alpha)$, $r=\alpha s$, at rest with the time-symmetric constraint metric. Then $m_0(\alpha s)=\alpha^3\widehat m(s)$ and $\cC_0(\alpha s)=\alpha^2\widehat C(s)$. Take $1<\alpha<1/\sqrt{\max\widehat C}$. We first consider only interior points.
+
+\begin{prop}[Inward motion and increasing compactness]\label{dilation}
+At each $s>0$ with $\widehat\rho(s)>0$, follow the unit timelike energy eigenvector of the stress tensor, using its proper time $\xi$. For both dynamics,
+\begin{align}
+ \frac{\dd^2 R}{\dd\xi^2}(0)&=
+ -\frac{\alpha^2-1}{\alpha}\,
+       \frac{\widehat A(s)}{1-\widehat C(s)}<0,\label{onset}\\
+ \frac{2m}{R}(\xi)&=\alpha^2\widehat C(s)
+   +\frac{(\alpha^2-1)\widehat A(s)^2}{1-\widehat C(s)}\,\xi^2+O(\xi^4).\label{growth}
+\end{align}
+The statement is local in the positive-density interior. At the unmodified TOV surface $\widehat H$ vanishes linearly by the hydrostatic equation, so $\sqrt{\widehat H}$ need not have the regularity of Lemma~\ref{local} there.
+\end{prop}
+\begin{proof}
+The energy frame is the fluid velocity for Euler and is well defined near the initial isotropic state for Vlasov since $\rho+p>0$. It has zero energy flux. Initially its radial acceleration component in the orthonormal frame is $-p_x/(\rho+p)=-H_x$ by the radial projection of stress conservation. In the kinetic case the anisotropic stress $\pi^{ab}$ vanishes on the initial slice, as do its spatial derivatives. Differentiating $U_a\pi^{ab}=0$ along the energy velocity $U$ also gives $U_a\nabla_U\pi^{ab}=0$ initially. Thus \eqref{accel} gives
+\[
+ \ddot R(0)=R_{tt}(0,x)-r_x H_x
+ =-\alpha\widehat A-(1-\alpha^2\widehat C)\widehat H'/\alpha .
+\]
+This proves \eqref{onset}. Along this frame the spherical mass balance is
+$\dot m=-4\pi R^2 p_{\rm rad}\dot R$, with $p_{\rm rad}$ in the energy frame. It follows by differentiating $m=R(1-|\nabla R|^2)/2$ and using the quotient Einstein equations. Hence at rest
+\[
+ (2m/R)^{\displaystyle\cdot\cdot}(0)
+ =-(8\pi r p_0+2m_0/r^2)\ddot R(0)=-2\alpha\widehat A\,\ddot R(0).
+\]
+Time reflection removes the odd powers, proving \eqref{growth}. The local argument in Lemma~\ref{local} applies on every compact subannulus of the positive interior.
+\end{proof}
+\subt{From onset to trapping.}Choose an interior maximizer $s_m$ of $\widehat C$, with value $C_m$. Such a point exists since compactness increases near the centre and decreases at the vacuum surface. Put $\alpha=\sqrt{(1-\delta^2)/C_m}$. Then $8\pi s_m^2\widehat\rho(s_m)=C_m$ and $\alpha s_m=r_\delta$. To obtain global data of the regularity used above, flatten a tiny central ball by the weighted-mean replacement of Section~\ref{sec:data}, preserving enclosed mass outside it, and multiply the density by the fifth power of a smooth nonnegative decreasing switch which is one through a neighbourhood of $s_m$ and zero before the old surface. Monotonicity ensures neither change increases compactness. The profile near the maximizer and its enclosed mass are unchanged. The observer proof in Sections~\ref{sec:time}--\ref{sec:compare} uses only stationarity of compactness there, so it still applies for multiple or degenerate maxima. The earliest-slice assertion uses \eqref{shape}.
+
+\sect{Initial acceleration on shrinking shells}\label{sec:shell}
+The radiation profile with compactness $3/7$ occurs in the high-density
+analysis of relativistic steady states \cite{HLR}. We need its approximation
+on shells whose radii shrink at an arbitrary intermediate rate. Put
+\[
+ a_0=\frac{3}{56\pi},\qquad I_3=\int_0^1\Phi(y)y^3\dd y,\qquad
+ \ell=\sqrt{\frac{a_0}{K I_3}},\qquad \varepsilon_c=\ell e^{-2H_c}.
+\]
+\begin{cor}[A common shell law]\label{cor:shell}
+Dilate regular RAR equilibria of central enthalpy $H_c$ as in
+Section~\ref{dil}. For fixed $1<\alpha<3/\sqrt8$ the initial data are
+untrapped. If $\varepsilon_c/s_c\to0$ and $s_c/\ell\to0$ as $H_c\to\infty$,
+then at the initial radius $\alpha s_c$ both evolutions satisfy
+\begin{equation}\label{eq:shell}
+ s_c\,\frac{\dd^2R}{\dd\xi^2}(0)\longrightarrow
+ -\frac{\alpha^2-1}{2\alpha},\qquad
+ s_c^2\,\frac{\dd^2(2m/R)}{\dd\xi^2}(0)\longrightarrow
+ \frac{2(\alpha^2-1)}7 .
+\end{equation}
+Here $\xi$ is proper time in the energy frame. For each fixed $H_c$ only a local development near the positive-density shell is used. We require neither a uniform existence time as $H_c\to\infty$ nor a solution through the stellar surface.
+\end{cor}
+\begin{proof}
+\emph{Uniform compactness gap.}
+Write $Y=\sqrt{1-\widehat C}$, $N=e^{-\widehat H}$ and
+$\mu=\widehat m/s^3$. The density decreases, so $\mu'\le0$.
+Differentiating the hydrostatic equations gives
+$(YN'/s)'=N\mu'/Y$. Consequently
+\[
+ N(s)>N(s)-N(0)\ge
+ \frac{N(s)(\mu(s)+4\pi\widehat p(s))}{Y(s)}
+ \int_0^s\frac{v\dd v}{\sqrt{1-2\mu(s)v^2}}
+ \ge N(s)\frac{1-Y(s)}{2Y(s)} .
+\]
+Thus $\widehat C<8/9$ throughout, also outside by vacuum decay.
+The dilation multiplies compactness by $\alpha^2$.
+
+For completeness, the centre construction below gives the regular
+solution for high $H_c$. The gap allows continuation until $\widehat H=0$.
+If $\widehat H$ stayed positive for all $s$, its limit would vanish
+by the compactness bound. Integrating the hydrostatic equation would
+give $\widehat H(s)\ge\widehat m(s)/s$. The vacuum expansion would imply
+$\widehat m'(s)\ge c\,s^{-1/2}\widehat m(s)^{5/2}$ at large $s$,
+contradicting positivity of $\widehat m^{-3/2}$ after integration.
+
+\emph{Radiation scaling.}
+For $h=e^{-2H}$ write $(\rho,3p)=KI_3 h^{-2}(F(h),G(h))$.
+Changing variables to $y=e^{-H}e(u)$ in \eqref{mom} gives
+\[
+ I_3(F,G)=\int_{\sqrt h}^1\Phi(y)
+  \big(y^2\sqrt{y^2-h},(y^2-h)^{3/2}\big)\dd y .
+\]
+Both functions equal one at zero and have bounded first derivatives
+near zero. In $F'$ set $v=\sqrt{y^2-h}$ to remove the endpoint singularity.
+With a dot denoting differentiation in $\log s$, put
+$x=7\widehat C/3$, $y=3s^2\widehat p/a_0$, $b=s^2\widehat\rho/a_0$.
+Then
+\[
+ \dot x=b-x,\qquad \dot y=2y-(3b+y)\frac{3x+y}{2(7-3x)}.
+\]
+Let $z=s/\varepsilon_c$, $u=\widehat H-H_c$. Thus
+$(b,y)=z^2 e^{4u}(F,G)(e^{-2H_c-2u})$.
+The regular centre solution converges on bounded $z$-intervals to
+the solution with $F=G=1$. Indeed, substitute
+$x(z)=z^{-1}\int_0^z b(v)\dd v$ into
+$u_z=-(3x+y)/(2z(7-3x))$, $u(0)=0$.
+For $|u|\le1$ the right side is $O(z)$ with Lipschitz bound $Cz$
+in the supremum norm on $[0,z]$. Integration gives a uniform contraction
+near zero. Ordinary continuous dependence then applies wherever the
+limiting solution is regular.
+
+\emph{Passage to intermediate scales.}
+The limiting orbit has $b=y$, $x\sim z^2/3$, $y\sim z^2$ at zero and
+\[
+ \dot x=y-x,\qquad \dot y=\frac{y(14-12x-2y)}{7-3x}.
+\]
+For $0\le x<7/3$, $y>0$ the function
+\[
+ V=\int_1^x\frac{12(v-1)}{7-3v}\dd v+y-1-\log y
+ \quad\text{satisfies}\quad
+ \dot V=-\frac{12(x-1)^2+2(y-1)^2}{7-3x}.
+\]
+Its sublevels are compact in this region and the field points inward
+at $x=0$. Hence the orbit continues globally and tends to $(1,1)$,
+the only point of zero dissipation.
+
+For the exact system near this point,
+$h=(s/\ell)\sqrt{G(h)/y}=O(s/\ell)$ since $G\le1$.
+Thus $b=yF(h)/G(h)=y+O(s/\ell)$.
+Writing $U=(x-1,y-1)^{\mathsf T}$ and differentiating the limiting field in $\log s$ gives
+\[
+ \dot U=LU+O(|U|^2+s/\ell),\qquad
+ L=\begin{pmatrix}-1&1\\-3&-1/2\end{pmatrix},\qquad
+ \det(\lambda I-L)=\lambda^2+\tfrac32\lambda+\tfrac72.
+\]
+Thus the eigenvalues are $(-3\pm i\sqrt{47})/4$.
+
+For any $0<\sigma<3/4$, start at $s_0=Z\varepsilon_c$ with $Z$
+large and fixed. By the preceding convergence $|U(s_0)|$ is as small
+as required for large $H_c$. In a ball of radius $\eta$, variation of
+constants, $\|e^{tL}\|\le C e^{-3t/4}$ for $t\ge0$, and Gronwall give
+\[
+ |U(s)|\le C_\sigma\big[(s_0/s)^\sigma|U(s_0)|+s/\ell\big],
+ \qquad s_0\le s\le d\ell .
+\]
+Indeed the quadratic term costs at most $C\eta$ in the decay exponent.
+Choose $\eta$ with $3/4-C\eta>\sigma$, then $|U(s_0)|$ and $d$ small
+enough to exclude exit. In particular $y$ stays positive on this interval.
+Hence $\widehat C(s_c)\to3/7$ and
+$s_c\widehat A(s_c)\to3/14+1/14=2/7$.
+Equations \eqref{onset} and \eqref{growth} give \eqref{eq:shell}.
+\end{proof}
+\subt{Example.}For $s_c=\ell e^{-H_c}$ the initial inward acceleration
+diverges in magnitude while initial compactness tends to $3\alpha^2/7$.
+The limits concern derivatives at zero. Trapping would require control
+on a positive time interval.
+
+\subsection{A sharp width criterion on contracting fluid slices}
+The preceding shell limits concern a family of initial states. One can also test for trapping directly on a sequence of contracting slices without assuming time symmetry. Let $U$ be the fluid four-velocity, $n$ the outward unit radial vector on a slice orthogonal to $U$, $V=U(r)$ and $\Gamma=n(r)>0$. Here $r$ denotes the areal radius on the slice. The spherical mass identity and the no-flux condition give
+\[
+ 2m/r=1+V^2-\Gamma^2,\qquad \partial_r m=4\pi r^2\rho,\qquad
+ \theta_\pm=2(V\pm\Gamma)/r,
+\]
+where $\partial_r=\Gamma^{-1}n$. The mass derivative follows by differentiating $m=r(1-|\nabla r|^2)/2$ in the $n$ direction and using the quotient Einstein equations as in Section~\ref{dil}.
+
+\begin{prop}[Width of the contracting core]\label{width}
+Fix the RAR barotrope, including $K,\kappa,\chi$, throughout the sequence. On regular fluid balls $0\le r\le b_j$ with $m_j(0)=0$ assume $V\le0$, $\Gamma>0$, $h_j=e^{-2H_j}$, $\alpha_j=h_j(0)\to0$ and $b_j/\alpha_j\to\infty$ in fixed units. Put $L_*=\sqrt{8\pi K I_3}$. If for some $0<L<L_*$ all sufficiently large $j$ satisfy
+\[
+ h_j(r)\le\alpha_j+Lr\qquad (0\le r\le b_j),
+\]
+each such ball for large $j$ contains a strictly future trapped sphere. The threshold is sharp among constraint data.
+\end{prop}
+\begin{proof}
+Put $s_j=\min(b_j,\sqrt{\alpha_j}/L_*)$. Then $s_j\to0$, $\alpha_j/s_j\to0$ and $h_j$ tends uniformly to zero on $[0,s_j]$. The density formula above gives
+\[
+ \frac{2m_j(s_j)}{s_j}\ \ge\
+ (L_*^2-o(1))\int_0^1\frac{x^2}{(\alpha_j/s_j+Lx)^2}\dd x .
+\]
+The right hand side tends to $L_*^2/L^2>1$ by dominated convergence. The expansion signs now follow from $V\le0$.
+
+For sharpness take $2bL_*<1$ and $h=(\alpha^2+L_*^2r^2)^{1/2}$ up to $2b$, for small $\alpha>0$. Multiply $-\tfrac12\log h$ by a smooth nonnegative cutoff equal to one on $[0,b]$, bounded by one and vanishing flatly at $2b$. Use the square of a smooth switch so that the density extends smoothly by zero. The integral formula gives $F(h)<1$ for $h>0$ in the matter. Decreasing the enthalpy in the taper only lowers the density. Thus
+\[
+  8\pi r^2\rho(r)\le L_*^2r^2/(\alpha^2+L_*^2r^2)<1
+\]
+and integration yields $2m/r<1$ everywhere. On the fixed ball $[0,b]$ the supremum of $(h(r)-\alpha)/r$ over $r>0$ tends to $L_*$. One can set $V=-\zeta r$ there, $\zeta>0$, and taper it smoothly to zero before $2b$. Set $\Gamma^2=1+V^2-2m/r$, take radial metric coefficient $\Gamma^{-2}$ and prescribe the mixed second fundamental form $\operatorname{diag}(-V',-V/r,-V/r)$ in the convention $-\tfrac12\mathcal L_U g_{\rm space}$. The momentum constraint vanishes by differentiation. In the Hamiltonian constraint the $V$ terms cancel, leaving $4m'/r^2=16\pi\rho$. All round spheres have positive outgoing expansion. At a point of maximal areal radius on any closed surface enclosing a region, its outward mean curvature is at least that of the tangent round sphere, while the two tangential traces of the second fundamental form coincide. Thus the surface cannot be future trapped. These are distinct untrapped initial states. The construction asserts no evolution between them.
+\end{proof}
+\sect{A local time evolution and a numerical check}\label{num}
+Choose $\kappa=1/4$, $\chi=1$, $H_*=1/2$ and normalize $K$ so $R_*=1$. For the shape \eqref{exact}, numerical quadrature gives
+\[
+ K=0.152933946,\qquad w=0.135790534,\qquad
+ a=0.173268585,\qquad q=0.012395878 .
+\]
+The predicted limits of $\tau_i/\delta$ and $(\tau_\V-\tau_\E)/\delta^3$ are $1.760888069$ and $0.126824068$, respectively. Figure~1 shows the local evolution, and Table~1 compares the proper times. We locate each zero directly from the evolution.
+
+\Needspace{19\baselineskip}\begin{center}
+\pgfplotsset{rarplot/.style={width=.49\linewidth,height=5.1cm,xmin=0,xmax=2,
+ axis line style={gray!50},tick style={gray!55},tick label style={font=\footnotesize},
+ tick align=outside,xtick={0,.5,1,1.5,2},title style={font=\small\sffamily\color{ink}},
+ xlabel={$\sigma=\tau/(R_*\delta)$},grid=major,grid style={gray!18},clip=false,
+ legend style={at={(.035,.965)},anchor=north west,draw=none,fill=white,font=\scriptsize}}}
+\begin{tikzpicture}
+\begin{axis}[rarplot,title={Compactness $2m/R$},ymin=-17,ymax=6,ytick={-15,-10,-5,0,5},
+yticklabels={0.985,0.990,0.995,1.000,1.005}]
+\addplot[gray,densely dashed,forget plot] coordinates {(0,0)(2,0)};
+\addplot[teal,line width=1.2pt,no marks] coordinates {(0.0,-15.62500000) (0.1,-15.57623910) (0.2,-15.42992180) (0.3,-15.18594400) (0.4,-14.84413220) (0.5,-14.40424290) (0.6,-13.86596220) (0.7,-13.22890550) (0.8,-12.49261620) (0.9,-11.65656530) (1.0,-10.72015010) (1.1,-9.68269330) (1.2,-8.54344140) (1.3,-7.30156320) (1.4,-5.95614870) (1.5,-4.50620640) (1.6,-2.95066220) (1.7,-1.28835660) (1.8,0.48195740) (1.9,2.36161680) (2.0,4.35205160)};
+\addplot[burnt,only marks,mark=o,mark size=1.45pt,mark repeat=2] coordinates {(0.0,-15.62500000) (0.1,-15.57623950) (0.2,-15.42992750) (0.3,-15.18597300) (0.4,-14.84422400) (0.5,-14.40446720) (0.6,-13.86642780) (0.7,-13.22976870) (0.8,-12.49409010) (0.9,-11.65892870) (1.0,-10.72375670) (1.1,-9.68798070) (1.2,-8.55094090) (1.3,-7.31190920) (1.4,-5.97008850) (1.5,-4.52461070) (1.6,-2.97453470) (1.7,-1.31884520) (1.8,0.44354990) (1.9,2.31382170) (2.0,4.29322240)};
+\end{axis}
+\end{tikzpicture}\hfill
+\begin{tikzpicture}
+\begin{axis}[rarplot,title={Radial pressure $P_r/p_*$},ymin=-.5,ymax=4,
+ytick={0,1,2,3,4},yticklabels={1.00,1.01,1.02,1.03,1.04}]
+\addplot[teal,line width=1.2pt,no marks] coordinates {(0.0,0.00000000) (0.1,0.00871219) (0.2,0.03485685) (0.3,0.07845828) (0.4,0.13955701) (0.5,0.21820995) (0.6,0.31449050) (0.7,0.42848876) (0.8,0.56031168) (0.9,0.71008344) (1.0,0.87794563) (1.1,1.06405773) (1.2,1.26859741) (1.3,1.49176103) (1.4,1.73376414) (1.5,1.99484201) (1.6,2.27525027) (1.7,2.57526555) (1.8,2.89518623) (1.9,3.23533320) (2.0,3.59605077)};
+\addlegendentry{Euler}
+\addplot[burnt,line width=.85pt,mark=o,mark size=1.45pt,mark repeat=2] coordinates {(0.0,0.00000000) (0.1,-0.00048566) (0.2,-0.00194203) (0.3,-0.00436725) (0.4,-0.00775826) (0.5,-0.01211072) (0.6,-0.01741910) (0.7,-0.02367659) (0.8,-0.03087515) (0.9,-0.03900548) (1.0,-0.04805703) (1.1,-0.05801797) (1.2,-0.06887519) (1.3,-0.08061431) (1.4,-0.09321962) (1.5,-0.10667411) (1.6,-0.12095946) (1.7,-0.13605597) (1.8,-0.15194259) (1.9,-0.16859689) (2.0,-0.18599504)};
+\addlegendentry{Vlasov}
+\end{axis}
+\end{tikzpicture}
+\end{center}
+\vspace{-2mm}
+{\small\noindent\textbf{Figure 1.} At $\delta=1/8$ the compactness curves nearly coincide at this scale. Both cross the value one. The radial pressure in the normal frame increases in the fluid and decreases slightly in the collisionless gas. Both panels use the clock at $x=0$.\par}
+
+\par\Needspace{13\baselineskip}
+\begin{center}
+{\small\textbf{Table 1.} Proper times on the refined grid and scaled delays on both grids.}\\[4pt]
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+& & &\multicolumn{2}{c}{$(\tau_\V-\tau_\E)/\delta^3$}\\
+\cmidrule(l){4-5}
+$\delta$&$\tau_\E/\delta$&$\tau_\V/\delta$&coarse&fine\\
+\midrule
+$1/8$   &1.77337572&1.77539763&0.129402246&0.129402246\\
+$1/16$  &1.76402883&1.76452677&0.127471573&0.127471573\\
+$1/32$  &1.76167436&1.76179837&0.126986102&0.126986101\\
+$1/64$  &1.76108471&1.76111568&0.126864586&0.126864586\\
+$1/128$ &1.76093723&1.76094498&0.126834198&0.126834198\\
+\midrule
+Limit &1.76088807&1.76088807&\multicolumn{2}{c}{0.126824068}\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subt{Method.}For $|x|\le1$ and $\delta\le1/8$ we have $|s-1|\le\sinh(1)/\sqrt{63}<0.16$. Thus on the full grid we may use \eqref{exact} and evolve \eqref{wave}--\eqref{wave2}. For Euler solve \eqref{euler} with a tabulated equation of state. For Vlasov use quadrature in the initial labels $u/u_m$ and the radial direction cosine. Each stream has velocity $v=z/E$, acceleration from \eqref{transport}, conserved $L$ and particle number $n$ per $\dd x\dd\omega$ satisfying $n_t+(nv)_x=0$. Sum the stream energies and stresses with volume weight $n e^{-\lambda}/R^2$. The short-time stream representation presumes no crossing within a single label.
+
+Use centred sixth-order spatial differences and classical fourth-order Runge--Kutta with $\Delta t=\min(0.22\Delta x,\delta/10)$. Refinement changes $\Delta x$ from $1/60$ to $1/120$ and the angular and momentum rules from $12^2$ to $18^2$ nodes. Cubic splines locate the zero of $L_+$ and integrate the lapse. Grid comparison tests consistency without certifying the errors. Appendix~\ref{app:py} gives reproduction instructions.
+
+\subt{Radii and the equal-radius path.}
+For each path, interpolate $R,R_t,R_x,\lambda$ in space at $x=\xi t$ on each time level. Interpolate again in time and bracket the first zero of $L_+$ separately in each evolution. Check $L_-<0$ there. For $\xi=1$ integrate $e^{2\lambda}$ to obtain the affine parameter. Write $B_\xi=\Delta s(\xi)/\delta^4$ and $D_{\rm aff}=\Delta\lambda_{\rm aff}/\delta^3$. For the last column of Table~2 a second scalar root search on $[1/2,1]$ recomputes both crossing times for each trial speed.
+\par\Needspace{11\baselineskip}
+\begin{center}\small
+\textbf{Table 2.} Affine delay, radius differences and the equal-radius path on the refined grid.\\[4pt]
+\begin{tabular*}{.98\linewidth}{@{\extracolsep{\fill}}rrrrrrr@{}}
+\toprule
+$1/\delta$ & $D_{\rm aff}$ & $B_0$ & $B_{1/2}$ & $B_{3/4}$ & $B_1$ & $\xi_\delta$\\
+\midrule
+8  &0.162826&$-0.097488$&$-0.035673$&$-0.001440$&0.038828&0.759804\\
+16 &0.134211&$-0.095713$&$-0.032632$&$-0.000298$&0.033219&0.752267\\
+32 &0.128592&$-0.095267$&$-0.031934$&$-0.000071$&0.032071&0.750557\\
+64 &0.127261&$-0.095155$&$-0.031763$&$-0.000018$&0.031796&0.750139\\
+\midrule
+Limit &0.126824&$-0.095118$&$-0.031706$&0&0.031706&0.750000\\
+\bottomrule
+\end{tabular*}
+\end{center}
+The two grids differ by less than $2.1\times10^{-8}$ in each scaled time and radius column and by less than $1.5\times10^{-7}$ in $\xi_\delta$. The refined values of $(\xi_\delta-3/4)/\delta^2$ are $0.627$, $0.580$, $0.570$ and $0.569$. These values are consistent with the rate in Theorem~\ref{pathsThm}. The grids do not extend to null infinity.
+
+\subt{Two further checks.}
+For Proposition~\ref{first} we locate the zero of $L_+$ at fixed $x$, obtaining a graph $t=h_i(x)$ from each evolution. We then solve $\partial_x L_+(h_i(x),x)=0$ on $[-2\delta,0]$, using the spatial derivative of the spline at fixed time. We check the ingoing sign, the time derivative of $L_+$ and neighbouring positions. These are local tests of the minimizer. The localization on the full slice is established in Section~\ref{sec:first}. For the profile \eqref{exact}, $\beta^2=1$ in the chosen units and $G=(1-w+4a)/2$. Table~3 uses the clock on $x=0$ for both slices.
+\par\Needspace{10\baselineskip}
+\begin{center}\small
+\textbf{Table 3.} First marginal spheres on the refined grid. All lengths are in units of $R_*$.\\[4pt]
+\begin{tabular*}{.98\linewidth}{@{\extracolsep{\fill}}rrrrr@{}}
+\toprule
+$1/\delta$&$x_\E/\delta$&$x_\V/\delta$&
+$(\widehat\tau_\E-\tau_\E)/\delta^3$&
+$(\widehat\tau_\V-\widehat\tau_\E)/\delta^3$\\
+\midrule
+16  &$-1.376501$&$-1.375667$&$-1.661544$&0.12806081\\
+32  &$-1.372435$&$-1.372229$&$-1.656756$&0.12713194\\
+64  &$-1.371433$&$-1.371382$&$-1.655561$&0.12690096\\
+128 &$-1.371185$&$-1.371172$&$-1.655263$&0.12684329\\
+\midrule
+Limit &$-1.371101$&$-1.371101$&$-1.655163$&0.12682407\\
+\bottomrule
+\end{tabular*}
+\end{center}
+
+For Proposition~\ref{reverse} keep $\kappa=1/4,\chi=1$, set $H_*=1.25$ and use
+\[
+ \theta(s)=\left(1+\exp\left[\frac1{2-s}-\frac1{s-1}\right]\right)^{-1}
+ \quad (1<s<2),
+\]
+with the stated constant extensions. Direct quadrature with $u=\sinh z$ and differentiation at fixed $u$ and fixed $y_*$ give $\cD=0.596330$ for the original law. For the modified law we find $\cD_\nu=0.069927$ at $\nu=10^{-4}$ and $\cD_\nu=-0.058744$ at $\nu=10^{-6}$. The latter gives $c_{\rm d}\simeq-0.015122$ in the reference units of that state. This tests the coefficient alone. The reversal for small $\delta$ follows from the analytic argument.
+
+\sect{Geometric consequences and open questions}
+\subt{The exact cutoff.}Both matter models obey null convergence. Penrose's theorem \cite{Penrose} excludes future null geodesic completeness for a globally hyperbolic $C^2$ spacetime with the given noncompact Cauchy surface, null convergence and one of the strictly trapped spheres constructed here. This conclusion specifies neither the location of a curvature singularity nor the time of formation of an event horizon.
+
+\subt{Open problems.}Smooth kinetic approximations lead to Theorem~\ref{smoothth}. Extending that global argument to Lipschitz cutoffs requires a suitable continuation theorem. Fluid shocks pose a separate problem. A third question is whether the growth in \eqref{growth} persists long enough for small dilations to produce trapping. The present time estimates use an initial compactness deficit tending to zero. They give no critical mass for an astrophysical halo.
+
+\section*{Statements and Declarations}
+\noindent\textbf{Funding.} The authors received no specific funding for this work.
+
+\smallskip\noindent\textbf{Competing interests.} The authors declare that they have no competing financial or non-financial interests relevant to this article.
+
+\smallskip\noindent\textbf{Author contributions.} Robert Stańczy and Dorota Bors approved the manuscript and share responsibility for its contents.
+
+\smallskip\noindent\textbf{Data availability.} All numerical data were generated from the equations in this article. Online Resource~1 contains the time and radius comparisons, the data for Figure~1, the constraint residuals and the moment checks. No external observational data were used.
+
+\smallskip\noindent\textbf{Code availability.} Online Resource~1 contains the four Python programs and reproduction instructions. The Lean sources and audit are available in the \href{https://github.com/stanczr-star/King/tree/bd48d2e3feaa82047ad4c5b7d5740dd24641e544}{King repository}. Appendix~\ref{app:taylor} specifies which parts of the proofs are formalized.
+
+\smallskip\noindent\textbf{Use of generative AI.} The authors used OpenAI ChatGPT, including GPT-6.3 Astra in the original work, to assist with mathematical derivations, Taylor estimates, the Lean formalization, numerical implementation and manuscript preparation. This assistance extended to the local existence argument, the comparison estimates and the computational checks. The authors take responsibility for the statements, proofs and interpretation.
+
+\begingroup
+\renewcommand{\refname}{\color{ink}References}
+\begin{thebibliography}{99}
+\bibitem{AR10} H. Andr\'easson and G. Rein.
+Formation of trapped surfaces for the spherically symmetric Einstein--Vlasov system.
+\emph{J. Hyperbolic Differ. Equ.} \textbf{7} (2010), 707--731.
+\doi{10.1142/S0219891610002268}.
+\bibitem{AR} H. Andr\'easson and G. Rein.
+Oppenheimer--Snyder type collapse for a collisionless gas.
+\emph{Commun. Math. Phys.} \textbf{406} (2025), article 284.
+\doi{10.1007/s00220-025-05463-7}.
+\bibitem{BL} A. Y. Burtscher and P. G. LeFloch.
+The formation of trapped surfaces in spherically-symmetric Einstein--Euler spacetimes with bounded variation.
+\emph{J. Math. Pures Appl.} \textbf{102} (2014), 1164--1217.
+\doi{10.1016/j.matpur.2014.10.003}.
+\bibitem{D} M. Dafermos. Spherically symmetric spacetimes with a trapped surface.
+\emph{Class. Quantum Grav.} \textbf{22} (2005), 2221--2232.
+\doi{10.1088/0264-9381/22/11/019}.
+\bibitem{DR} M. Dafermos and A. D. Rendall.
+An extension principle for the Einstein--Vlasov system in spherical symmetry.
+\emph{Ann. Henri Poincar\'e} \textbf{6} (2005), 1137--1155.
+\doi{10.1007/s00023-005-0235-7}.
+\bibitem{GHJ} Y. Guo, M. Had\v zi\'c and J. Jang.
+Larson--Penston self-similar gravitational collapse.
+\emph{Commun. Math. Phys.} \textbf{386} (2021), 1551--1601.
+\doi{10.1007/s00220-021-04175-y}.
+\bibitem{GHJrel} Y. Guo, M. Had\v zi\'c and J. Jang.
+Naked singularities in the Einstein--Euler system.
+\emph{Ann. PDE} \textbf{9} (2023), article 4.
+\doi{10.1007/s40818-022-00144-3}.
+\bibitem{HLR} M. Had\v zi\'c, Z. Lin and G. Rein.
+Stability and instability of self-gravitating relativistic matter distributions.
+\emph{Arch. Ration. Mech. Anal.} \textbf{241} (2021), 1--89.
+\doi{10.1007/s00205-021-01647-2}.
+\bibitem{RAR} J. Pelle, C. R. Arg\"uelles, F. L. Vieyro, V. Crespi, C. Millauro, M. F. Mestre, O. Reula and F. Carrasco.
+Imaging fermionic dark matter cores at the centre of galaxies.
+\emph{Mon. Not. R. Astron. Soc.} \textbf{534} (2024), 1217--1226, Section 2.
+\doi{10.1093/mnras/stae2152}.
+\bibitem{Penrose} R. Penrose. Gravitational collapse and space-time singularities.
+\emph{Phys. Rev. Lett.} \textbf{14} (1965), 57--59.
+\doi{10.1103/PhysRevLett.14.57}.
+\bibitem{Rtrap} A. D. Rendall. Cosmic censorship and the Vlasov equation.
+\emph{Class. Quantum Grav.} \textbf{9} (1992), L99--L104.
+\doi{10.1088/0264-9381/9/8/005}.
+\bibitem{Rfluid} A. D. Rendall.
+The initial value problem for a class of general relativistic fluid bodies.
+\emph{J. Math. Phys.} \textbf{33} (1992), 1047--1053. \doi{10.1063/1.529766}.
+
+\end{thebibliography}
+\endgroup
+
+\appendix
+\renewcommand{\thesection}{\Alph{section}}
+\renewcommand{\thesubsection}{\Alph{section}.\arabic{subsection}}
+\sect{Reproducing the numerical experiments}\label{app:py}
+Online Resource~1 (\texttt{ESM\_1.zip}) contains four programs and the reference outputs in \texttt{data/}. We used Python 3.12.16, NumPy 2.3.5, SciPy 1.17.0 and mpmath 1.3.0. In the directory containing the programs run
+\begin{verbatim}
+python3 rar_evolution.py --constraints
+python3 rar_evolution.py --fine --constraints
+python3 rar_evolution.py --fine --trace > trace.csv
+python3 crossing_check.py --refine
+python3 moment_check.py
+python3 additional_checks.py --crossing crossing_check.py
+\end{verbatim}
+The first two runs reproduce the time comparison in Section~\ref{num} and send constraint residuals to standard error. The third gives Figure~1, including both values of $2m/R$ and $P_r/p_*$ at successive values of $\sigma$. The fourth adds spatial interpolation, affine time and the scalar search for $\xi_\delta$. The fifth tests the moment correction. The sixth uses 42-digit working precision for an independent moment calculation and reuses the local evolution for Table~3. The limiting values are evaluated independently of the evolution.
+
+\subt{Constraint test.}Write $D_\pm=\partial_t\pm\partial_x$. The monitor evaluates the unused null equations at $x=0$ at full time steps through the evolution,
+\[
+ D_\pm^2R-2(D_\pm\lambda)(D_\pm R)+4\pi R\,T(D_\pm,D_\pm).
+\]
+In the first two runs, the maximum absolute residual over both signs, both models and all five values of $\delta$ was below $1.4\times10^{-12}$ and $1.2\times10^{-13}$, respectively. The separate path code had maximum residuals below $2.4\times10^{-12}$ and $2.0\times10^{-13}$. Roundoff in the differences can vary across platforms.
+
+\subt{Moment test.}Program \texttt{moment\_check.py} checks \eqref{match} for $H=0.40,0.50,0.65$ using bumps of half-width $0.10$ centred at $u=0.25,0.55,0.85$, with the correction fully switched on. Take $h_-=0.35$ and $h_+=0.40$. The upper end $0.95$ of the last support is below $u_m(h_-)=\sqrt{e^{0.70}-1}>1$, and all three states have $H\ge h_+$. For each of $\varepsilon=10^{-3},5\times10^{-4},2.5\times10^{-4}$ it solves the three moment equations by quadrature in $u$ and checks them by independent quadrature in $v=u/e(u)$. The largest relative discrepancy over the nine cases was below $1.6\times10^{-14}$. This tests the initial moment construction alone.
+
+\subt{Additional checks.}In the two-scale quadrature the breakpoints are $e(u)=1+\nu,1+2\nu$. The derivative in $H$ holds the occupation law fixed, including $y_*$. The test of Proposition~\ref{first} reports the two positions, the time shifts and the difference between the two slice clocks. The evolution uses double precision on both grids. All numerical checks are separate from the analytic estimates and from the Lean proofs.
+
+\setcounter{equation}{0}\renewcommand{\theequation}{B.\arabic{equation}}\renewcommand{\theHequation}{B.\arabic{equation}}
+\sect{Uniform estimates near the distinguished sphere}\label{app:taylor}
+\subsection{Local data and the moving momentum boundary}\label{app:endpoint}
+Set $R_*=1$ throughout this appendix. Fix $X>0$. We prove uniform
+bounds on $|x|\le X$, $|t|\le T$ for some $T>0$ independent of small
+$\delta$. We work inside the positive-density region. Section~\ref{sec:local}
+treats the vacuum edge and the completion of the initial slice.
+
+\subt{Initial bounds.}On $|x|\le X+2$ solve
+\[
+ r''=-\tfrac12 r_\delta B'(r/r_\delta),\qquad
+ r(0)=r_\delta=\sqrt{1-\delta^2},\qquad r'(0)=\delta .
+\]
+This form of \eqref{reg} allows signed $\delta$ locally. At zero parameter
+the solution is identically one. Smooth dependence for this ordinary
+differential equation on the fixed interval gives $r=1+O(|\delta|)$
+in each fixed $C^m$ norm, with bounded derivatives of each fixed order
+in $\delta$. Since $\rho_H(H_*)>0$, we also have
+$H_0=H_*+O(|\delta|)$ with the same derivative bounds.
+Thus $r,H_0$ and $u_m(H_0)$
+stay in compact subintervals of $(0,\infty)$.
+
+\subt{Sublevel sets.}Use the initial radius $r(x)$ to parametrize
+momenta even at later times. The substitution
+\[
+ z=u\mu,\qquad L=r(x)^2u^2(1-\mu^2),\qquad
+ \dd L\,\dd z=2r(x)^2u^2\dd u\,\dd\mu,\qquad -1\le\mu\le1
+\]
+gives $Y^\sharp(0,x,u,\mu)=e^{-H_0}\sqrt{1+u^2}$ for the pullback of
+$Y$ in \eqref{transport}. Choose $0<u_-<\inf u_m$ and $u_+>\sup u_m$
+with uniform margins. Take a fixed rectangle
+$Q=[-Z,Z]\times[0,L_0]$ in $(z,L)$ large enough to contain the image
+of $0\le u\le u_+$ with room at $|z|=Z$ and $L=L_0$.
+
+For some $\sigma>0$ the initial $Y^\sharp$ is below $1-2\sigma$
+on $u\le u_-$ and above $1+2\sigma$ on $u\ge u_+$ in $Q$.
+On $[u_-,u_+]$ its $u$ derivative has a positive lower bound.
+Consequently in a fixed spatial and momentum $C^1$ neighbourhood of
+the initial data the sublevel set $Y^\sharp\le q'$ on each ray is
+$0\le u\le u_b(t,x,\mu,q')$ for every $|q'-1|\le\sigma$, with
+$Y^\sharp_u\ge c>0$ at the endpoint.
+
+Differentiate $Y^\sharp(t,x,u_b,\mu)=q'$ at fixed $q'$. At order
+$j\ge1$ the only term involving an order-$j$ derivative of $u_b$
+is that derivative times $Y^\sharp_u$. Induction bounds all endpoint
+derivatives through order $m$ in $(x,\mu)$ in terms of the $C^m$
+bounds of $Y,r$ and $c^{-1}$, uniformly in $q'$. At $L=0$ derivatives
+are taken from inside the box. The argument includes mixed time or
+parameter derivatives whenever the corresponding derivatives of the
+inputs are available.
+
+For the sharp cutoff take $q'=1$ and put $u=u_b v$. For example,
+with $E_R=\sqrt{1+z^2+L/R^2}$ evaluated at this substitution,
+\[
+ \cE=\frac{Kr^2}{2R^2}\int_{-1}^1\int_0^1
+ u_b^3 v^2 E_R\,\Phi_{\rm in}(Y^\sharp(t,x,u_b v,\mu))\dd v\dd\mu .
+\]
+The inner expression $\Phi_{\rm in}$ is smooth through $1$. Thus
+order-$m$ moment bounds require only order-$m$ bounds on the inputs.
+The same proof with the occupation factor replaced by one controls
+integrals of smooth weights over $\{Y\le q'\}$. It also controls
+their integrals against any fixed signed measure in $q'$ supported
+in this band, with an extra factor of its total variation. This is
+the estimate used in Section~\ref{smooth}.
+
+\subsection{Uniform existence and initial time derivatives}\label{app:iteration}
+Use the six wave variables $W$ and the diagonal fluid variables of Section~\ref{sec:local}. In the kinetic system append $Y$ to $W$ and, for \eqref{match}, the separately transported correction. The speeds and sources are those of the iteration in Lemma~\ref{local}. For transported scalars the spatial gradient includes $z,L$, with zero speed in $L$.
+
+\subt{Domains.}Work on $I_t=[-X-2+|t|,X+2-|t|]$ for $|t|<1$.
+Characteristics followed back to zero stay inside this domain.
+In \eqref{transport} multiply the $z$ speed by a smooth even cutoff
+equal to one on a neighbourhood of the initial support and zero near
+$|z|=Z$. The box is invariant. Since $|\dot z|\le C(1+|z|)$ for
+bounded $W,L$ and $R$ bounded below, shortening the time keeps all
+occupied characteristics where the cutoff is one. Extending the
+occupation by zero outside $Q$ therefore solves the original equation.
+
+\subt{Uniform bounds.}Let $\|\cdot\|_j$ be the maximum of the spatial
+$C^j$ norms on $I_t$ or $I_t\times Q$ as appropriate. Impose
+$\|U\|_7\le M$ and a fixed $C^1$ distance from $U_0$ small enough to
+preserve the preceding margins. The endpoint estimates and the chain
+rule give, for two such states,
+\[
+ \|b[U]\|_7+\|S[U]\|_7\le C_M,\qquad
+ \|b[U]-b[V]\|_0+\|S[U]-S[V]\|_0\le C_M\|U-V\|_0 .
+\]
+For the second bound integrate directly on $Q$ using the Lipschitz
+constant of the occupation law. The smoothed laws in Section~\ref{smooth}
+have a common Lipschitz constant.
+
+Start with $U^0=U_0$ independent of time and solve the linear equations
+for $U^{n+1}$ with coefficients and sources evaluated at $U^n$ and
+initial value $U_0$. Commuting $D^\alpha$ through the transport operator
+produces terms
+$D^\beta b_i[U^n]\cdot\nabla D^{\alpha-\beta}U_i^{n+1}$
+with $0<|\beta|\le|\alpha|\le7$. Thus the highest order on the new
+iterate is seven. Integration along characteristics and Gronwall give
+\[
+ \|U^{n+1}(t)\|_7\le(C_0+C_M|t|)e^{C_M|t|},\qquad
+ \|U^{n+1}(t)-U_0\|_1\le C'_M|t|.
+\]
+Here $C_0$ bounds the initial norms. The second estimate follows
+by integrating the equation at fixed spatial coordinates using the
+order-two bound. Choose $M>2(C_0+1)$ and then $T$ small to preserve both
+bounds and all margins, independently of $\delta$.
+
+\subt{Convergence.}For $e_n=\sup_{|t|\le T}\|U^{n+1}(t)-U^n(t)\|_0$
+the difference equation gives $e_n\le C_M'' T e_{n-1}$ for $n\ge1$.
+The coefficient difference multiplies only $\nabla U^n$. Take
+$C_M''T<1$. Spatial interpolation bounds each order-$j$ difference,
+$1\le j\le6$, by $C(e_n+M^{j/7}e_n^{1-j/7})$, summable in $n$.
+The side lengths stay bounded above and away from zero, so rescaling
+to unit intervals gives uniform interpolation constants.
+The equations now give convergence of the first time derivatives
+through spatial order five. Inductively, differentiating the limit
+equations $k$ times in time and at most $5-k$ times in space uses
+time derivatives through $k$ and total order at most six on the right,
+including in the moments. This gives continuous mixed derivatives
+through total order six with uniform bounds. The difference estimate
+also gives uniqueness.
+
+\subt{Dependence of initial derivatives on $\delta$.}
+Write $U_j=\partial_t^j U|_{t=0}$. Compute $U_{j+1}$ by taking $j$
+time derivatives of $S_i[U]-b_i[U]\cdot\nabla U_i$ at zero.
+Inductively $U_j$ has uniformly bounded joint spatial, momentum and
+$\delta$ derivatives through order $6-j$. To see this, apply at most
+$5-j$ additional derivatives to the recursion for $U_{j+1}$.
+The transport gradient increases the total count by at most one.
+Inside the moment integrals a time derivative hitting the moving
+endpoint can produce a momentum derivative of the integrand.
+The implicit differentiation in Appendix~\ref{app:endpoint} counts
+each such derivative once. Thus a factor involving $U_k$, $k\le j$,
+has at most $6-k$ additional derivatives, precisely within the
+induction bounds.
+The initial data have these bounds also for \eqref{match} by the
+deficit estimate of Section~\ref{smooth}. This recursion defines the
+coefficients for signed $\delta$ without differentiating a spacetime
+solution in that parameter. In particular every coefficient of
+$t^j x^k$ in the degree-five Taylor polynomial for $R$ has
+$6-j-k$ bounded parameter derivatives, as required in \eqref{joint}.
+
+\subsection{Taylor inequalities and the clock}\label{app:jets}
+Write $n=e^\lambda$, $P=R_t$, $Q=R_x$ and $L_\pm=P\pm Q$. Uniqueness under time reversal makes $P$ odd and $Q,n$ even. At the observer the initial derivatives are
+\[
+\begin{array}{c|rrrr}
+ & f(0)&f'(0)&f''(0)&f'''(0)\\ \hline
+ P&0&-r_\delta A&0&J_i(0)\\
+ Q&\delta&0&-A'_\delta(0)&0\\
+ n&1&0&(1-w)/2&0
+\end{array}
+\]
+Here primes in the table denote time derivatives, except for $A'_\delta$, the spatial derivative. To check the spatial coefficient, set $\pi_0(s)=p_0(r_\delta s)/\rho_*$. Then
+\[
+ A_\delta(x)=\tfrac12 r_\delta\{B(s)/s+s\pi_0(s)\},\qquad
+ A'_\delta(0)=\tfrac\delta2\{-1+w+a d'(1)\}.
+\]
+Indeed $s_x(0)=\delta/r_\delta$, $B'(1)=0$ and $\pi_0'(1)=a d'(1)$. Also $r_{xx}(0)=0$, so \eqref{wave2} gives $n_{tt}(0,0)=A-w$.
+
+\subt{Two different remainder estimates.}Let $T_3 f$ be the cubic time polynomial at zero. If $|f^{(4)}|\le M$ on $[0,T]$, successive integrations give
+\begin{equation}\label{eq:taylorbounds}
+ |f(t)-T_3 f(t)|\le Mt^4/24,\qquad
+ |f'(t)-(T_3 f)'(t)|\le Mt^3/6.
+\end{equation}
+Apply these inequalities to $L_\pm$ and the clock $C(t)=\int_0^t n(v,0)\dd v$. For the null factors the required bound is on $R_{ttttt}$ and $R_{xtttt}$, and for the clock it is on $n_{ttt}$. The second inequality follows by expanding $f'$ directly. Differentiating a bounded normalized remainder would require additional justification.
+
+Put $G=-A'_\delta(0)/\delta$, $k=(1-w)/2$ and $B_\delta=A/(1+r_\delta)$. For $0\le u\le4$, uniformly in $u$,
+\begin{align*}
+ L_{+,i}(\delta u,0)&=\delta(1-Au)+\delta^3
+  \{B_\delta u+Gu^2/2+J_i(0)u^3/6\}+O(\delta^4),\\
+ \partial_tL_{+,i}(\delta u,0)&=-A+O(\delta^2),\qquad
+ C_i(\delta u)=\delta u+k\delta^3 u^3/6+O(\delta^4).
+\end{align*}
+\subt{A common window.}For explicit constants let $J_{\max}$ bound $|J_i(0)|$ in both models, and take $M$ to bound $|\partial_t^4 L_{\pm,i}|$. If $\delta<1$ and $4\delta\le T$, the two bounds in \eqref{eq:taylorbounds} imply for $0\le t\le4\delta$ that
+\begin{align*}
+ |L_{\pm,i}(t,0)\mp\delta+At|&\le C_0\delta^3,&
+ C_0&=4A+8|G|+64J_{\max}/6+256M/24,\\
+ |\partial_t L_{\pm,i}(t,0)+A|&\le C_1\delta^2,&
+ C_1&=A+4|G|+8J_{\max}+64M/6 .
+\end{align*}
+Choose $\delta$ so that $C_1\delta^2<A/2$ and $C_0\delta^2<\min(1,3A-1)$. Both null factors are strictly decreasing. The outgoing factor changes sign before $3\delta$, and the ingoing factor stays negative. At the unique outgoing zero, $|u_i-1/A|\le C_0\delta^2/A$. At this zero the ingoing value is $-2\delta+O(\delta^3)$. Finally, $R_t=(L_++L_-)/2=-At+O(\delta^3)$, whence
+\[
+ R(0,0)-R(t_i,0)=At_i^2/2+O(\delta^4)=\delta^2/(1+w)+O(\delta^4).
+\]
+
+\subsection{The coefficient at the two crossings}
+Only the initial coefficients must converge as $\delta\downarrow0$. At $t=0$ one may compute each fixed time derivative recursively from the transport and wave equations. At each step the right side uses spatial derivatives of already computed coefficients. The moving boundary is determined by the differentiated identity in Appendix~\ref{app:endpoint}. Its denominator is bounded away from zero. These finite operations preserve convergence in the required spatial norms because the initial data converge smoothly on every fixed patch. In particular $J_i(x)$ converges there uniformly to a constant $J_i^0$, computed on the homogeneous initial data of Section~\ref{sec:compare}.
+
+Substituting $u_i$ into the outgoing equation, then integrating the lapse, gives
+\[
+ \tau_i=\frac{\delta}{A}+\delta^3
+ \left(\frac{1}{2A}+\frac{G}{2A^3}
+       +\frac{J_i^0}{6A^4}+\frac{k}{6A^3}\right)+o(\delta^3).
+\]
+To see the substitution explicitly, put $P_{i,\delta}(u)=B_\delta u+Gu^2/2+J_i(0)u^3/6$. The zero equation gives
+\[
+ \frac{u_i-1/A}{\delta^2}=\frac{P_{i,\delta}(u_i)}{A}+O(\delta).
+\]
+The derivatives of these polynomials are uniformly bounded on $[0,4]$. Evaluating at $1/A$ changes the right side by $O(\delta^2)$, and $B_\delta\to A/2$. Only the limiting value of $J_i(0)$ remains to be taken. The geometric and clock terms are common. Inserting $J_\V^0-J_\E^0=\cD/4$ from \eqref{jump} yields $\cD/(24A^4)=2\cD/[3(1+w)^4]$ as in \eqref{delay}. The factor $R_*$ restores physical length units.
+
+\subt{Spatial derivatives and the earliest slice.}For the minimization in Section~\ref{sec:first}, put $F_i(u,x)=L_{+,i}(\delta u,x)/\delta$ and choose $U>\max_{|x|\le X}\cosh(\beta x)/A+1$. The initial ordinary differential equation and its first variation give, on $[0,U]\times[-X,X]$,
+\[
+ F_i=\cosh(\beta x)-Au+O_{C^2}(\delta).
+\]
+For the spatial derivatives through order two, expand $L_+$ only through its linear term in $t$, with an $O(t^2)$ remainder in $C_x^2$. For the mixed derivative use $\partial_u F_i=\partial_tL_{+,i}(\delta u,x)$, and for the second time derivative use $\partial_u^2F_i=\delta\partial_t^2L_{+,i}$. This avoids taking two spatial derivatives of the fourth-order remainder. Implicit differentiation, with $|\partial_u F_i|\ge A/2$, now gives the claimed $C^2$ root estimate. On $|x|\le C'\delta$ the roots satisfy $u_i=1/A+O(\delta)$. Subtraction at a common time cancels the shared initial terms. Applying the mean value theorem to the outgoing factor of the other evolution gives the same cubic delay uniformly there. The clocks have the same quadratic lapse coefficient at the observer, so this comparison also holds after the clock conversion.
+
+\subt{Scope of the Lean proofs.}
+The public \href{https://github.com/stanczr-star/King/tree/bd48d2e3feaa82047ad4c5b7d5740dd24641e544}{King repository, revision \texttt{bd48d2e}}, contains the two proof modules, the pinned Lean and Mathlib versions and the audit script. The accompanying \href{https://github.com/stanczr-star/King/blob/bd48d2e3feaa82047ad4c5b7d5740dd24641e544/Verification.md}{proof map} refers to the theorem numbers in the preprint, retained here.
+
+The file \texttt{RAR\_Collapse\_Taylor.lean} starts from the defining moment integrals. Its theorem \texttt{RAR.King.lemma\_two} proves the differential identity and the strict inequalities. Given the derivative estimates, initial values and limiting field identities, \texttt{RAR.Taylor.metric\_collapse} yields the observer comparison. The second module, \texttt{TrappingV2.lean}, treats further implications of quantitative hypotheses. These include the crossing and radius errors, the earliest-slice comparison, the two-scale sign change, moment matching, focusing, and estimates for the equilibrium shells and contracting core. The existing formal bound \texttt{Trapping.physical\_margin} is $\cD>103w/60$. The stronger bound $\cD>9w/5$ is proved analytically in Lemma~\ref{slope}.
+
+In particular, \texttt{Trapping.Local.characteristic\_limit} proves a fixed-point implication given the space, the self-map and the difference estimate. Construction of the actual solutions, verification of those estimates for the Einstein--matter equations, and the global continuation and horizon theorems remain analytical inputs. The audit checks the dependencies of the listed declarations. It gives no numerical error bound for the simulations.
+\end{document}
