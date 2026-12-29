@@ -12,13 +12,22 @@ https://arxiv.org/abs/2612.20737 · First posted 13 December 2026
 
 [Main result](#the-trapping-time) · [Numerical example](#numerical-example) · [Lean proof](#what-lean-verifies) · [Lean for v1](RAR_Collapse_Taylor.lean) · [Lean for v2](TrappingV2.lean) · [ArXiv](https://arxiv.org/abs/2612.20737) · [Presentation (PDF)](RAR_collapse_talk.pdf) · [Comic book – Boby and Dora: The Two Clocks (PDF)](Boby_and_Dora_The_Two_Clocks.pdf)
 
-## The revised paper
+## Manuscripts
 
-[Revised manuscript (PDF)](Trapping/Trapping_v2.pdf) · [LaTeX](Trapping/Trapping_v2.tex) · [Python and data](Trapping/) · [First version (PDF)](Trapping/archive/Trapping_v1.pdf) · [Original repository](https://github.com/stanczr-star/King/tree/3af48f42a7788107f62cd7c196e4c982f278890a)
+**[Latest manuscript · PDF, 27 pages](Trapping/Trapping_ARMA.pdf)** · [LaTeX](Trapping/Trapping_ARMA.tex) · [Python programs and reference data](Trapping/ESM_1.zip) · [Reproduction guide](Trapping/README.md)
 
-The revision was submitted to arXiv on 29 December 2026. The [13 December preprint](https://arxiv.org/abs/2612.20737v1) remains available under its original version number. The presentation and comic accompany the first version. See the [Lean proof map](Verification.md) for all ten numbered results in v2.
+The [GitHub v3 release](https://github.com/stanczr-star/King/releases/tag/trapping-arma-v3) contains the manuscript prepared for *Archive for Rational Mechanics and Analysis*. The introduction explains how to compare proper times in the two spacetimes. Lemma 2 gives the explicit lower bound $c_d>6w/[5(1+w)^4]$ for the cubic delay coefficient. Section 5 shows how to choose a common time of existence on fixed initial annuli as $\delta$ tends to zero and treats the moving momentum cutoff.
 
-**Which marginal sphere is larger?** Let $s_i(\xi)$ be the radius when the outward expansion first vanishes on the path $x=\xi t$. Each evolution is evaluated at its own crossing. Write $c_d=C_{\mathrm{RAR}}>0$ for the coefficient of the kinetic time delay. Then
+| Earlier version | Manuscript | Accompanying material |
+| --- | --- | --- |
+| [GitHub v2](https://github.com/stanczr-star/King/releases/tag/trapping-v2) | [PDF](Trapping/Trapping_v2.pdf) · [LaTeX](Trapping/Trapping_v2.tex) | [Lean proof map](Verification.md) · [Numerical tests](https://github.com/stanczr-star/King/tree/trapping-v2/Trapping) |
+| [First preprint](https://arxiv.org/abs/2612.20737v1) | [PDF](Trapping/archive/Trapping_v1.pdf) | [Original repository](https://github.com/stanczr-star/King/tree/3af48f42a7788107f62cd7c196e4c982f278890a) · [Talk](RAR_collapse_talk.pdf) · [Comic](Boby_and_Dora_The_Two_Clocks.pdf) |
+
+GitHub release numbers are independent of the [arXiv version history](https://arxiv.org/abs/2612.20737). The presentation and comic accompany the first preprint.
+
+## Comparing the marginal radii
+
+Let $s_i(\xi)$ be the radius when the outward expansion first vanishes on the path $x=\xi t$. Each evolution is evaluated at its own crossing. Write $c_d=C_{\mathrm{RAR}}>0$ for the coefficient of the kinetic time delay. Then
 
 $$
 \frac{s_V(\xi)-s_E(\xi)}{R_\ast}
@@ -31,7 +40,7 @@ $$
 | Equal radii | $0$ at the limiting path speed $3/4$ |
 | Outgoing null ray | $c_d/4$ |
 
-There is a unique equal-radius path in this family, with $\xi_\delta=3/4+O(\delta^2)$. The proof controls one derivative of the error with respect to the path speed. The time delay now has an $O(\delta^5)$ remainder. An example outside the RAR family reverses its sign.
+There is a unique equal-radius path in this family, with $\xi_\delta=3/4+O(\delta^2)$. The proof controls one derivative of the error with respect to the path speed. The time delay has an $O(\delta^5)$ remainder. An example outside the RAR family reverses its sign.
 
 The paper also constructs smooth kinetic data preserving three initial moments and obtains lower bounds on the final Bondi mass. These global conclusions apply to the smooth data. The [scope table](Verification.md) identifies the hypotheses used in each Lean proof, including those taken from the analytical argument.
 
@@ -86,7 +95,7 @@ $$
 Strictly trapped spheres occur immediately after the crossing. The **delay for collisionless matter** is positive and cubic in $\delta$.
 
 $$
-\frac{\tau_V-\tau_E}{R_{\ast}}=C_{\mathrm{RAR}}\,\delta^3+O(\delta^5),
+\frac{\tau_V-\tau_E}{R_{\ast}}=C_{\mathrm{RAR}} \delta^3+O(\delta^5),
 \qquad C_{\mathrm{RAR}}>0.
 $$
 
@@ -102,7 +111,7 @@ C_{\mathrm{RAR}}=
 \frac{2\left[a(1+w)(1+3w)-(5w-1)(w-q)\right]}{3(1+w)^4}.
 $$
 
-The RAR moment inequalities give $0<w<a<1/3$ and $0<q<w/5$. The first term in the brackets exceeds $w$. The term being subtracted is smaller than $w$ because $5w-1<1$ and $0<w-q<w$. Hence the delay is strictly positive.
+The RAR moment inequalities give $0<w<a<1/3$ and $0<q<w/5$. The first term in the brackets exceeds $w$. The term being subtracted is smaller than $w$ because $5w-1<1$ and $0<w-q<w$. This proves positivity. Lemma 2 of the latest manuscript refines the estimate by treating $5w\leq 1$ and $5w>1$ separately.
 
 </details>
 
@@ -143,17 +152,24 @@ To test the cubic law, divide the delay by $R_{\ast}\delta^3$. The last column a
 | 1/128 | 1.7609372 | 1.7609450 | 0.1268342 |
 | Limit | 1.7608881 | 1.7608881 | 0.1268241 |
 
-The Python experiment in Appendix A of the manuscript evolves a local region around the initial maximum, finds the first zero of $R_t+R_x$ and integrates the clock rate to that zero. The predicted trapping time never enters the root search. The table shows a refined numerical calculation without a rigorous error bound.
+The Python experiment in Section 14 and Appendix A of the latest manuscript evolves a local region around the initial maximum, finds the first zero of $R_t+R_x$ and integrates the clock rate to that zero. The predicted trapping time never enters the root search. The table shows a refined numerical calculation without a rigorous error bound.
 
 ## What Lean verifies
 
-### Extended verification for the revised paper
+### Scope of the v2 proofs in the latest manuscript
+
+Results 1–10 retain their numbering. Page references in the [proof map](Verification.md) refer to v2.
+
+- **Lemma 2.** Write $\mathcal D=a(1+w)(1+3w)-(5w-1)(w-q)$. The Lean theorem `Trapping.physical_margin` gives $\mathcal D>103w/60$. The manuscript proves the stronger bound $\mathcal D>9w/5$ analytically.
+- **Lemma 3.** Given a complete space, a self-map and the stated estimates, `Trapping.Local.characteristic_limit` proves convergence to a unique fixed point. Section 5 of the manuscript supplies the uniform estimates and constructs the Einstein–matter solutions.
+
+### Lean audit for v2
 
 [Extended Lean source](TrappingV2.lean) · [Proof map and hypotheses](Verification.md) · [All audited declarations](Audit.lean) · [Workflow history](https://github.com/stanczr-star/King/actions/workflows/blank.yml)
 
 **[Verify RAR collapse #5](https://github.com/stanczr-star/King/actions/runs/52457668567) passed on 29 December 2026 in 5 min 27 s.** The [axiom audit](https://github.com/stanczr-star/King/actions/runs/52457668567/job/162278725744#step:4:68) passed for **305 theorems** at [d9b927c](https://github.com/stanczr-star/King/commit/d9b927c6759c2d4a0e413a0dd7afe1cbf6f90795). Every audited proof used only the standard axioms `propext`, `Classical.choice` and `Quot.sound`.
 
-The original 214 entries are joined by 91 proofs covering parts of every numbered result in the revised paper. Run `sh verify-collapse.sh` from the repository root with Elan installed. Lean and Mathlib are pinned to 4.24.0.
+The original 214 entries are joined by 91 proofs covering parts of every numbered result in v2. Run `sh verify-collapse.sh` from the repository root with Elan installed. Lean and Mathlib are pinned to 4.24.0.
 
 For example, `Trapping.physical_path` computes the sign of the delay from the actual King integrals and uses bounds on the radius difference and its derivative to prove a unique equal-radius path, with a quantitative location estimate. `Trapping.Bondi.focus` proves that a uniformly focusing outgoing ray reaches a first marginal sphere before the end of the given affine interval. Passing to the final mass requires a separate outermost-horizon comparison.
 
