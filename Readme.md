@@ -151,6 +151,8 @@ The Python experiment in Appendix A of the manuscript evolves a local region aro
 
 [Extended Lean source](TrappingV2.lean) · [Proof map and hypotheses](Verification.md) · [All audited declarations](Audit.lean) · [Workflow history](https://github.com/stanczr-star/King/actions/workflows/blank.yml)
 
+**[Verify RAR collapse #5](https://github.com/stanczr-star/King/actions/runs/52457668567) passed on 29 December 2026 in 5 min 27 s.** The [axiom audit](https://github.com/stanczr-star/King/actions/runs/52457668567/job/162278725744#step:4:68) passed for **305 theorems** at [d9b927c](https://github.com/stanczr-star/King/commit/d9b927c6759c2d4a0e413a0dd7afe1cbf6f90795). Every audited proof used only the standard axioms `propext`, `Classical.choice` and `Quot.sound`.
+
 The original 214 entries are joined by 91 proofs covering parts of every numbered result in the revised paper. Run `sh verify-collapse.sh` from the repository root with Elan installed. Lean and Mathlib are pinned to 4.24.0.
 
 For example, `Trapping.physical_path` computes the sign of the delay from the actual King integrals and uses bounds on the radius difference and its derivative to prove a unique equal-radius path, with a quantitative location estimate. `Trapping.Bondi.focus` proves that a uniformly focusing outgoing ray reaches a first marginal sphere before the end of the given affine interval. Passing to the final mass requires a separate outermost-horizon comparison.
