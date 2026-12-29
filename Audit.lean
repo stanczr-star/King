@@ -1,4 +1,4 @@
-import RAR_Collapse_Taylor
+import TrappingV2
 
 /-! Axiom audit of every public theorem in the project.
 The two private quotient identities are used by the audited time and
@@ -218,3 +218,102 @@ radius proofs and are covered through their transitive dependencies. -/
 #print axioms RAR.Taylor.Metric.radius
 #print axioms RAR.Taylor.Metric.geometric
 #print axioms RAR.Taylor.metric_collapse
+
+#print axioms Trapping.Local.common_time
+#print axioms Trapping.Local.contraction
+#print axioms Trapping.Local.step_continuous
+#print axioms Trapping.Local.residual_estimate
+#print axioms Trapping.Local.unique
+#print axioms Trapping.Local.characteristic_limit
+#print axioms Trapping.Local.constant_zero
+#print axioms Trapping.Local.propagate
+#print axioms Trapping.Local.both_constraints
+
+#print axioms Trapping.Paths.increasing_crossing
+#print axioms Trapping.Paths.null_crossing
+#print axioms Trapping.Paths.leading_time
+#print axioms Trapping.Paths.jump_correction
+#print axioms Trapping.Paths.delay_coefficient
+#print axioms Trapping.Paths.timing_error
+#print axioms Trapping.Paths.delay_positive
+#print axioms Trapping.Paths.clock_transfer
+#print axioms Trapping.Paths.leading_displacement
+#print axioms Trapping.Paths.path_split
+#print axioms Trapping.Paths.radius_error
+#print axioms Trapping.Paths.equal_radius_path
+#print axioms Trapping.Paths.first_unique
+#print axioms Trapping.Paths.inward_coefficient
+#print axioms Trapping.Paths.first_location
+#print axioms Trapping.Paths.correction_on_slice
+#print axioms Trapping.Paths.complete_square
+#print axioms Trapping.Paths.first_gain
+#print axioms Trapping.Paths.first_delay
+#print axioms Trapping.Paths.refine_time
+#print axioms Trapping.Paths.refine_radius
+
+#print axioms Trapping.Clocks.affine_rate
+#print axioms Trapping.Clocks.rate_positive
+#print axioms Trapping.Clocks.rate_gap
+#print axioms Trapping.Clocks.integral_error
+#print axioms Trapping.Clocks.two_errors
+#print axioms Trapping.Clocks.positive_delay
+#print axioms Trapping.Clocks.proper_sign
+
+#print axioms Trapping.Moments.slope_bounds
+#print axioms Trapping.Moments.strict_slope
+#print axioms Trapping.Moments.jump_margin
+#print axioms Trapping.Moments.delay_positive
+#print axioms Trapping.Moments.blend_strict
+#print axioms Trapping.Moments.blend_range
+#print axioms Trapping.Moments.slope_limit
+#print axioms Trapping.Moments.reversal
+#print axioms Trapping.Moments.vandermonde
+#print axioms Trapping.Moments.band_first
+#print axioms Trapping.Moments.cycle
+#print axioms Trapping.Moments.ordered_det
+#print axioms Trapping.Moments.solve
+#print axioms Trapping.Moments.taper
+#print axioms Trapping.Moments.occupation_bounds
+#print axioms Trapping.Moments.same_coefficient
+#print axioms Trapping.Moments.integrated_band
+#print axioms Trapping.Moments.match_three
+
+#print axioms Trapping.Bondi.focus
+#print axioms Trapping.Bondi.horizon_comparison
+#print axioms Trapping.Bondi.collar_bound
+#print axioms Trapping.Bondi.radius_start
+#print axioms Trapping.Bondi.distinguished_bound
+
+#print axioms Trapping.Shells.frame_acceleration
+#print axioms Trapping.Shells.acceleration_neg
+#print axioms Trapping.Shells.compactness_second_derivative
+#print axioms Trapping.Shells.growth_pos
+#print axioms Trapping.Shells.growth_strict
+#print axioms Trapping.Shells.buchdahl
+#print axioms Trapping.Shells.untrapped_dilation
+#print axioms Trapping.Shells.radiation_reduction
+#print axioms Trapping.Shells.lyapunov_identity
+#print axioms Trapping.Shells.lyapunov_strict
+#print axioms Trapping.Shells.radiation_equilibrium
+#print axioms Trapping.Shells.focus_polynomial
+#print axioms Trapping.Shells.shell_coordinate_limit
+#print axioms Trapping.Shells.scaled_identities
+#print axioms Trapping.Shells.shell_limits
+#print axioms Trapping.Shells.trapped_signs
+#print axioms Trapping.Shells.integral_strict
+#print axioms Trapping.Shells.annulus_traps
+#print axioms Trapping.Shells.width_traps
+#print axioms Trapping.Shells.width_obstruction
+#print axioms Trapping.Shells.core_slope
+#print axioms Trapping.Shells.core_slope_limit
+#print axioms Trapping.Shells.core_untrapped
+
+#print axioms Trapping.physical_margin
+#print axioms Trapping.physical_path
+
+#print axioms Trapping.Consequences.subtract_radii
+#print axioms Trapping.Consequences.compare_roots
+#print axioms Trapping.Consequences.compare_clocks
+#print axioms Trapping.Consequences.negative_delay
+#print axioms Trapping.Consequences.clock_order
+#print axioms Trapping.Consequences.path_family
