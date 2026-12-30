@@ -8,22 +8,29 @@
 https://arxiv.org/abs/2612.20737 · First posted 13 December 2026
 
 **Robert Stańczy** · Instytut Matematyczny, University of Wrocław, Poland  
-**Dorota Bors** · Faculty of Mathematics and Computer Science, University of Lodz, Poland
+**Dorota Bors** · Faculty of Mathematics and Computer Science, University of Łódź, Poland
 
-[Main result](#the-trapping-time) · [Numerical example](#numerical-example) · [Lean proof](#what-lean-verifies) · [Lean for v1](RAR_Collapse_Taylor.lean) · [Lean for v2](TrappingV2.lean) · [ArXiv](https://arxiv.org/abs/2612.20737) · [Presentation (PDF)](RAR_collapse_talk.pdf) · [Comic book – Boby and Dora: The Two Clocks (PDF)](Boby_and_Dora_The_Two_Clocks.pdf)
+[Manuscripts](#manuscripts) · [Main result](#the-trapping-time) · [Numerical example](#numerical-example) · [Lean proof](#what-lean-verifies) · [Lean for v1](RAR_Collapse_Taylor.lean) · [Lean for v2](TrappingV2.lean) · [Presentation (PDF)](RAR_collapse_talk.pdf) · [Comic book – Boby and Dora: The Two Clocks (PDF)](Boby_and_Dora_The_Two_Clocks.pdf)
 
 ## Manuscripts
 
-**[Latest manuscript · PDF, 27 pages](Trapping/Trapping_ARMA.pdf)** · [LaTeX](Trapping/Trapping_ARMA.tex) · [Python programs and reference data](Trapping/ESM_1.zip) · [Reproduction guide](Trapping/README.md)
+**[GitHub v4 · PDF, 28 pages](Trapping/Trapping_Hong.pdf)** · [LaTeX](Trapping/Trapping_Hong.tex) · [Release notes](https://github.com/stanczr-star/King/releases/tag/trapping-hong-v4) · [Python programs and data](Trapping/ESM_1.zip) · [Reproduction guide](Trapping/README.md)
 
-The [GitHub v3 release](https://github.com/stanczr-star/King/releases/tag/trapping-arma-v3) contains the manuscript prepared for *Archive for Rational Mechanics and Analysis*. The introduction explains how to compare proper times in the two spacetimes. Lemma 2 gives the explicit lower bound $c_d>6w/[5(1+w)^4]$ for the cubic delay coefficient. Section 5 shows how to choose a common time of existence on fixed initial annuli as $\delta$ tends to zero and treats the moving momentum cutoff.
+**What changed in v4?** The remark at the end of Section 8 (p. 12) compares our initial data with [C. M. Hong’s trapping criterion](https://hexagonmath.org/2612.10650v1). The new lemma and proof explain why a small initial gap to trapping on our spacelike slice does not suffice to apply Hong’s criterion at the marked sphere. The main results, their numbering and the numerical supplement are unchanged.
 
 | Earlier version | Manuscript | Accompanying material |
 | --- | --- | --- |
+| [GitHub v3](https://github.com/stanczr-star/King/releases/tag/trapping-arma-v3) | [PDF, 27 pages](Trapping/Trapping_ARMA.pdf) · [LaTeX](Trapping/Trapping_ARMA.tex) | [Numerical supplement](Trapping/ESM_1.zip) · [v3 guide](https://github.com/stanczr-star/King/blob/trapping-arma-v3/Trapping/README.md) |
 | [GitHub v2](https://github.com/stanczr-star/King/releases/tag/trapping-v2) | [PDF](Trapping/Trapping_v2.pdf) · [LaTeX](Trapping/Trapping_v2.tex) | [Lean proof map](Verification.md) · [Numerical tests](https://github.com/stanczr-star/King/tree/trapping-v2/Trapping) |
 | [First preprint](https://arxiv.org/abs/2612.20737v1) | [PDF](Trapping/archive/Trapping_v1.pdf) | [Original repository](https://github.com/stanczr-star/King/tree/3af48f42a7788107f62cd7c196e4c982f278890a) · [Talk](RAR_collapse_talk.pdf) · [Comic](Boby_and_Dora_The_Two_Clocks.pdf) |
 
-GitHub release numbers are independent of the [arXiv version history](https://arxiv.org/abs/2612.20737). The presentation and comic accompany the first preprint.
+GitHub and [arXiv](https://arxiv.org/abs/2612.20737) use independent version numbers. The 27-page v3 manuscript prepared for *Archive for Rational Mechanics and Analysis* remains available above. It introduced the lower bound $c_d>6w/[5(1+w)^4]$ in Lemma 2 and a uniform existence time on fixed initial annuli in Section 5. The presentation and comic accompany the first preprint.
+
+### Why the initial surface matters
+
+Hong studies a gas on an initially untrapped ingoing null cone. Along each ingoing ray in his exterior, the areal radius increases towards the past through every larger radius. Our gas and fluid start on a time-symmetric spacelike slice.
+
+In the kinetic solution, follow the ingoing light ray through the initial maximum of compactness. Towards the past its areal radius reaches a strict local maximum. Towards the future the same cone already contains trapped spheres. The lemma also rules out a full exterior of Hong’s form containing the marked marginal sphere with the same time orientation and ingoing direction. Other regions may still admit his criterion.
 
 ## Comparing the marginal radii
 
@@ -60,7 +67,7 @@ Imagine a round shell of lamps flashing simultaneously. One wavefront travels in
 | Marginal | Area is stationary to first order | Area shrinks | $2m/R=1$ |
 | Future trapped | Area shrinks | Area shrinks | $2m/R>1$ |
 
-For a sphere of area $A=4\pi R^2$, the **null expansions** $\theta_+$ and $\theta_-$ measure the fractional rate of change of area along the two future light directions. With $G=c=1$, the compactness is $2m/R$, where $m$ is the enclosed Hawking mass. Here the ingoing expansion stays negative, so $2m/R=1$ marks the first zero of the outgoing expansion.
+For a sphere of area $A=4\pi R^2$, the **null expansions** $\theta_+$ and $\theta_-$ measure the fractional rate of change of area along the two future light directions. With $G=c=1$, the compactness is $2m/R$, where $m$ is the enclosed Hawking mass. Along the marked observer up to the first crossing, the ingoing expansion stays negative, so $2m/R=1$ marks the first zero of the outgoing expansion.
 
 ## One initial state, two evolutions
 
@@ -156,9 +163,9 @@ The Python experiment in Section 14 and Appendix A of the latest manuscript evol
 
 ## What Lean verifies
 
-### Scope of the v2 proofs in the latest manuscript
+### Scope of the v2 proofs in v4
 
-Results 1–10 retain their numbering. Page references in the [proof map](Verification.md) refer to v2.
+Results 1–10 retain their numbering. Page references in the [proof map](Verification.md) refer to v2. The new, unnumbered lemma in Section 8 of v4 has an analytical proof. The Lean audit does not cover it.
 
 - **Lemma 2.** Write $\mathcal D=a(1+w)(1+3w)-(5w-1)(w-q)$. The Lean theorem `Trapping.physical_margin` gives $\mathcal D>103w/60$. The manuscript proves the stronger bound $\mathcal D>9w/5$ analytically.
 - **Lemma 3.** Given a complete space, a self-map and the stated estimates, `Trapping.Local.characteristic_limit` proves convergence to a unique fixed point. Section 5 of the manuscript supplies the uniform estimates and constructs the Einstein–matter solutions.
@@ -211,6 +218,7 @@ The construction starts close to trapping. **Can a small perturbation of a stati
 
 ## Related work
 
+- [C. M. Hong (2026), *Three Impossible Values in Einstein’s 1939 Binding-Energy Table and a Threshold for Gravitational Collapse*](https://hexagonmath.org/2612.10650v1). Proposition 2 and Theorem 2 give the setting for the [comparison in Section 8](#why-the-initial-surface-matters).
 - [Pelle et al. (2024), *Imaging fermionic dark matter cores at the centre of galaxies*](https://doi.org/10.1093/mnras/stae2152). Section 2 describes the extended RAR model.
 - [Bors and Stańczy (2026), *Kinetic moment estimates and a one-sided Lyapunov barrier for the relativistic fermionic Michie–King equation*](https://arxiv.org/abs/2611.28278). This companion work studies the static problem.
 - [Stańczy and Bors (2026), *Trapping from rest for relativistic fermionic King data - a comparison of Einstein-Vlasov and Einstein-Euler collapse*](https://arxiv.org/abs/2612.20737)
